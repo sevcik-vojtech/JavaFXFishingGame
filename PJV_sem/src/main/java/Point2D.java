@@ -1,4 +1,3 @@
-package main.java;
 
 public class Point2D {
   Double x, y;

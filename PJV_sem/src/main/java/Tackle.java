@@ -1,4 +1,3 @@
-package main.java;
 
 public class Tackle {
   Point2D pos, cur_speed, mov_speed;
