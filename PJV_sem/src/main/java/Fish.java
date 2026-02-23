@@ -12,5 +12,6 @@ public class Fish {
     pos = p;
   }
 
+  // TODO add setters and getters
 
 }
