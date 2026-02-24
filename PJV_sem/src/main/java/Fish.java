@@ -12,6 +12,21 @@ public class Fish {
     pos = p;
   }
 
-  // TODO add setters and getters
+  String getSpecies(){
+    return species;
+  }
+
+  Double getWeight(){
+    return weight;
+  }
+
+  Point2D getPos(){
+    return pos;
+  }
+
+  Point2D getCur_speed(){
+    return cur_speed;
+  }
+
 
 }
