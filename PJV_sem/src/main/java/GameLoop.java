@@ -1,49 +1,65 @@
-import java.util.ArrayList;
+import javafx.animation.AnimationTimer;
 import javafx.application.Application;
+import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class GameLoop extends Application {
-  //static ArrayList<Fish> fishes = new ArrayList<>();
-  //static Boolean run = true;
+  Circle circle;
+  Group root;
+
+  private double velocityX = 4;
+  private double velocityY = -10;
+  private double gravity = 0.5;
+
+  private AnimationTimer timer = new AnimationTimer() {
+    @Override
+    public void handle(long now) {
+      /*velocityY += gravity;
+
+      circle.setCenterY(circle.getCenterY() + velocityY);
+      circle.setCenterX(circle.getCenterX() + velocityX);
+
+      // Bounce
+      if (circle.getCenterY() > 400) {
+        circle.setCenterY(400);
+        velocityY *= -0.7;
+      }*/
+    }
+  };
+
 
   @Override
   public void start(Stage stage) {
-    Group root = new Group();
+    root = new Group();
     Scene scene = new Scene(root, 800, 450);
 
-    Label label = new Label("Hello, JavaFX!");
-    root.getChildren().add(label);
+    Line waterSurface = new Line(0, 200, 800, 200);
+    root.getChildren().add(waterSurface);
 
-    Circle circle = new Circle();
-    circle.setCenterX(300.0f);
-    circle.setCenterY(135.0f);
-    circle.setRadius(10);
+    Rectangle shore = new Rectangle(200, 350, Color.GREEN);
+    shore.setY(200);
+    root.getChildren().add(shore);
 
+    circle = new Circle(10, Color.BLUE);
+    circle.setCenterX(100.0f);
+    circle.setCenterY(100.0f);
     root.getChildren().add(circle);
 
-    stage.setTitle("JavaFX Test");
+    stage.setTitle("Fishing");
     stage.setScene(scene);
     stage.show();
+    timer.start();
   }
 
   public static void main(String[] args){
     launch();
-    /*Tackle tackle = new Tackle(new Point2D(0.0, 0.0), new Point2D(1.0, 1.0));
-    Fish test_fish = new Fish("Bass", 2.3, new Point2D(1.0, 1.0));
-    fishes.add(test_fish);
-
-    while(run){
-      for(Fish fish : fishes){
-        if(fish.pos.dist(tackle.pos) <= Math.sqrt(2))
-          System.out.println("Fish caught!");
-      }
-      run = false;
-    }*/
-
   }
 }
 
