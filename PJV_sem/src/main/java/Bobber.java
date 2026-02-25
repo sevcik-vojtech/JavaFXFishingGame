@@ -2,20 +2,22 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 public class Bobber {
-  private Integer posX, posY;
+  private Double posX, posY;
   private Circle sprite;
 
-  Bobber(Integer x, Integer y, Double s, Color c){
+  Bobber(Double x, Double y, Double s, Color c){
     posX = x;
     posY = y;
-    sprite = new Circle(s, c);
+    sprite = new Circle(x, y, s, c);
   }
 
-  public void setPosX(int posX) {
+  public void setPosX(double posX) {
     this.posX = posX;
+    sprite.setCenterX(posX);
   }
-  public void setPosY(int posY) {
+  public void setPosY(double posY) {
     this.posY = posY;
+    sprite.setCenterY(posY);
   }
   public void setSprite(Circle sprite) {
     this.sprite = sprite;
@@ -28,10 +30,10 @@ public class Bobber {
     this.sprite.setRadius(s);
   }
 
-  public Integer getPosX(){
+  public Double getPosX(){
     return posX;
   }
-  public Integer getPosY(){
+  public Double getPosY(){
     return posY;
   }
   public Circle getSprite(){

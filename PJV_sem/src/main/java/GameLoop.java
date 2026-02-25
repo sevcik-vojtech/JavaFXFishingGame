@@ -16,7 +16,7 @@ import javafx.stage.Stage;
 
 public class GameLoop extends Application {
   Group root;
-  Circle circle;
+  Bobber bobber = new Bobber(100.0, 100.0, 10.0, Color.BLUE);
   Boolean start = false;
 
   // movement
@@ -33,12 +33,12 @@ public class GameLoop extends Application {
 
       velocityY += gravity;
 
-      circle.setCenterY(circle.getCenterY() + velocityY);
-      circle.setCenterX(circle.getCenterX() + velocityX);
+      bobber.getSprite().setCenterY(bobber.getSprite().getCenterY() + velocityY);
+      bobber.getSprite().setCenterX(bobber.getSprite().getCenterX() + velocityX);
 
       // Water
-      if (circle.getCenterY() > 200) {
-        circle.setCenterY(200);
+      if (bobber.getSprite().getCenterY() > 200) {
+        bobber.setPosY(200);
         velocityX = 0;
         /*velocityY *= 0.5;
         gravity = 0.3;*/
@@ -74,8 +74,8 @@ public class GameLoop extends Application {
     Button resetButton = new Button("RESET");
     resetButton.setLayoutX(750);
     resetButton.setOnAction(event -> {
-      circle.setCenterX(100.0f);
-      circle.setCenterY(100.0f);
+      bobber.setPosX(100.0);
+      bobber.setPosY(100.0);
       start = false;
     });
     root.getChildren().add(resetButton);
@@ -88,10 +88,7 @@ public class GameLoop extends Application {
     shore.setY(200);
     root.getChildren().add(shore);
 
-    circle = new Circle(10, Color.BLUE);
-    circle.setCenterX(100.0f);
-    circle.setCenterY(100.0f);
-    root.getChildren().add(circle);
+    root.getChildren().add(bobber.getSprite());
 
     stage.setTitle("Mi Bombo");
     stage.setScene(scene);
