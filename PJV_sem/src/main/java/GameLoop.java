@@ -3,7 +3,9 @@ import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
@@ -11,13 +13,15 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class GameLoop extends Application {
-  Circle circle;
   Group root;
+  Circle circle;
 
+  // movement
   private double velocityX = 10;
   private double velocityY = -10;
   private double gravity = 0.5;
 
+  // movement handler
   private AnimationTimer timer = new AnimationTimer() {
     @Override
     public void handle(long now) {
@@ -26,7 +30,7 @@ public class GameLoop extends Application {
       circle.setCenterY(circle.getCenterY() + velocityY);
       circle.setCenterX(circle.getCenterX() + velocityX);
 
-      // Bounce
+      // Water
       if (circle.getCenterY() > 200) {
         velocityY *= 0.5;
         velocityX *= 0.2;
@@ -35,11 +39,20 @@ public class GameLoop extends Application {
     }
   };
 
-
+  // scene
   @Override
   public void start(Stage stage) {
     root = new Group();
     Scene scene = new Scene(root, 800, 450);
+
+    Slider sliderX = new Slider(0, 20, 0);
+    root.getChildren().add(sliderX);
+
+    Slider sliderY = new Slider(0, 20, 0);
+    root.getChildren().add(sliderY);
+
+    Button startButton = new Button("YEET!");
+    root.getChildren().add(startButton);
 
     Line waterSurface = new Line(0, 200, 800, 200);
     root.getChildren().add(waterSurface);
@@ -53,7 +66,7 @@ public class GameLoop extends Application {
     circle.setCenterY(100.0f);
     root.getChildren().add(circle);
 
-    stage.setTitle("Fishing");
+    stage.setTitle("Mi Bombo");
     stage.setScene(scene);
     stage.show();
     timer.start();
