@@ -14,23 +14,24 @@ public class GameLoop extends Application {
   Circle circle;
   Group root;
 
-  private double velocityX = 4;
+  private double velocityX = 10;
   private double velocityY = -10;
   private double gravity = 0.5;
 
   private AnimationTimer timer = new AnimationTimer() {
     @Override
     public void handle(long now) {
-      /*velocityY += gravity;
+      velocityY += gravity;
 
       circle.setCenterY(circle.getCenterY() + velocityY);
       circle.setCenterX(circle.getCenterX() + velocityX);
 
       // Bounce
-      if (circle.getCenterY() > 400) {
-        circle.setCenterY(400);
-        velocityY *= -0.7;
-      }*/
+      if (circle.getCenterY() > 200) {
+        velocityY *= 0.5;
+        velocityX *= 0.2;
+        gravity = 0.3;
+      }
     }
   };
 
