@@ -1,6 +1,8 @@
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.fxml.FXML;
+import javafx.geometry.Orientation;
+import javafx.geometry.VerticalDirection;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -15,16 +17,20 @@ import javafx.stage.Stage;
 public class GameLoop extends Application {
   Group root;
   Circle circle;
+  Boolean start = false;
 
   // movement
-  private double velocityX = 10;
-  private double velocityY = -10;
+  private double velocityX = 0;
+  private double velocityY = 0;
   private double gravity = 0.5;
 
   // movement handler
   private AnimationTimer timer = new AnimationTimer() {
     @Override
     public void handle(long now) {
+      if(!start)
+        return;
+
       velocityY += gravity;
 
       circle.setCenterY(circle.getCenterY() + velocityY);
@@ -32,9 +38,10 @@ public class GameLoop extends Application {
 
       // Water
       if (circle.getCenterY() > 200) {
-        velocityY *= 0.5;
-        velocityX *= 0.2;
-        gravity = 0.3;
+        circle.setCenterY(200);
+        velocityX = 0;
+        /*velocityY *= 0.5;
+        gravity = 0.3;*/
       }
     }
   };
@@ -45,15 +52,29 @@ public class GameLoop extends Application {
     root = new Group();
     Scene scene = new Scene(root, 800, 450);
 
+    // Controls
     Slider sliderX = new Slider(0, 20, 0);
+    sliderX.setLayoutY(180);
+    sliderX.setLayoutX(60);
     root.getChildren().add(sliderX);
 
     Slider sliderY = new Slider(0, 20, 0);
+    sliderY.setOrientation(Orientation.VERTICAL);
     root.getChildren().add(sliderY);
 
     Button startButton = new Button("YEET!");
+    startButton.setLayoutY(170);
+    startButton.setOnAction(event -> {
+      velocityX = sliderX.getValue();
+      velocityY = sliderY.getValue() * -1;
+      start = true;
+    });
     root.getChildren().add(startButton);
 
+
+
+
+    // Graphics
     Line waterSurface = new Line(0, 200, 800, 200);
     root.getChildren().add(waterSurface);
 
