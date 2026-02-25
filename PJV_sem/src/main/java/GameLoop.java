@@ -71,8 +71,14 @@ public class GameLoop extends Application {
     });
     root.getChildren().add(startButton);
 
-
-
+    Button resetButton = new Button("RESET");
+    resetButton.setLayoutX(750);
+    resetButton.setOnAction(event -> {
+      circle.setCenterX(100.0f);
+      circle.setCenterY(100.0f);
+      start = false;
+    });
+    root.getChildren().add(resetButton);
 
     // Graphics
     Line waterSurface = new Line(0, 200, 800, 200);
