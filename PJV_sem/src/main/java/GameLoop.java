@@ -1,8 +1,9 @@
 import java.util.ArrayList;
 import javafx.application.Application;
+import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
 public class GameLoop extends Application {
@@ -11,10 +12,18 @@ public class GameLoop extends Application {
 
   @Override
   public void start(Stage stage) {
-    Label label = new Label("Hello, JavaFX!");
+    Group root = new Group();
+    Scene scene = new Scene(root, 800, 450);
 
-    StackPane root = new StackPane(label);
-    Scene scene = new Scene(root, 400, 200);
+    Label label = new Label("Hello, JavaFX!");
+    root.getChildren().add(label);
+
+    Circle circle = new Circle();
+    circle.setCenterX(300.0f);
+    circle.setCenterY(135.0f);
+    circle.setRadius(10);
+
+    root.getChildren().add(circle);
 
     stage.setTitle("JavaFX Test");
     stage.setScene(scene);
