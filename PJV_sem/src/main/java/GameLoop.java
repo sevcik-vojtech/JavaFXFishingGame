@@ -15,9 +15,18 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class GameLoop extends Application {
+  final int WATER_LEVEL = 200;
+  final int MAX_THROW_POWER = 20;
+  final double BOBBER_START_X = 100;
+  final double BOBBER_START_Y = 100;
+  final double BOBBER_SIZE = 10;
+  final int RESOLUTION_X = 800;
+  final int RESOLUTION_Y = 450;
+
   Group root;
-  Bobber bobber = new Bobber(100.0, 100.0, 10.0, Color.BLUE);
+  Bobber bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.BLUE);
   Boolean start = false;
+
 
   // movement
   private double velocityX = 0;
@@ -37,11 +46,9 @@ public class GameLoop extends Application {
       bobber.getSprite().setCenterX(bobber.getSprite().getCenterX() + velocityX);
 
       // Water
-      if (bobber.getSprite().getCenterY() > 200) {
-        bobber.setPosY(200);
+      if (bobber.getSprite().getCenterY() > WATER_LEVEL) {
+        bobber.setPosY(WATER_LEVEL);
         velocityX = 0;
-        /*velocityY *= 0.5;
-        gravity = 0.3;*/
       }
     }
   };
@@ -50,20 +57,20 @@ public class GameLoop extends Application {
   @Override
   public void start(Stage stage) {
     root = new Group();
-    Scene scene = new Scene(root, 800, 450);
+    Scene scene = new Scene(root, RESOLUTION_X, RESOLUTION_Y);
 
     // Controls
-    Slider sliderX = new Slider(0, 20, 0);
-    sliderX.setLayoutY(180);
+    Slider sliderX = new Slider(0, MAX_THROW_POWER, 0);
+    sliderX.setLayoutY(WATER_LEVEL - 20);
     sliderX.setLayoutX(60);
     root.getChildren().add(sliderX);
 
-    Slider sliderY = new Slider(0, 20, 0);
+    Slider sliderY = new Slider(0, MAX_THROW_POWER, 0);
     sliderY.setOrientation(Orientation.VERTICAL);
     root.getChildren().add(sliderY);
 
     Button startButton = new Button("YEET!");
-    startButton.setLayoutY(170);
+    startButton.setLayoutY(WATER_LEVEL - 30);
     startButton.setOnAction(event -> {
       velocityX = sliderX.getValue();
       velocityY = sliderY.getValue() * -1;
@@ -72,20 +79,20 @@ public class GameLoop extends Application {
     root.getChildren().add(startButton);
 
     Button resetButton = new Button("RESET");
-    resetButton.setLayoutX(750);
+    resetButton.setLayoutX(RESOLUTION_X - 50);
     resetButton.setOnAction(event -> {
-      bobber.setPosX(100.0);
-      bobber.setPosY(100.0);
+      bobber.setPosX(BOBBER_START_X);
+      bobber.setPosY(BOBBER_START_Y);
       start = false;
     });
     root.getChildren().add(resetButton);
 
     // Graphics
-    Line waterSurface = new Line(0, 200, 800, 200);
+    Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X, WATER_LEVEL);
     root.getChildren().add(waterSurface);
 
     Rectangle shore = new Rectangle(200, 350, Color.GREEN);
-    shore.setY(200);
+    shore.setY(WATER_LEVEL);
     root.getChildren().add(shore);
 
     root.getChildren().add(bobber.getSprite());
