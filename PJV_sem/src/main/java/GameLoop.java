@@ -67,10 +67,11 @@ public class GameLoop extends Application {
   public void start(Stage stage) {
     root = new Group();
     Scene scene = new Scene(root, RESOLUTION_X, RESOLUTION_Y);
-    root.getChildren().add(bobber.getSprite());
 
     controls(root);
     assets(root);
+
+    root.getChildren().add(bobber.getSprite());
 
     scene.setOnMousePressed(event -> {
       if (event.getButton() == MouseButton.PRIMARY) { // Check for Left Click
@@ -115,9 +116,11 @@ public class GameLoop extends Application {
     Button startButton = new Button("YEET!");
     startButton.setLayoutY(WATER_LEVEL - 30);
     startButton.setOnAction(event -> {
-      velocityX = sliderX.getValue();
-      velocityY = sliderY.getValue() * -1;
-      start = true;
+      if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y){
+        velocityX = sliderX.getValue();
+        velocityY = sliderY.getValue() * -1;
+        start = true;
+      }
     });
     root.getChildren().add(startButton);
 
