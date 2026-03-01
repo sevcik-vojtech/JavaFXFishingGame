@@ -8,6 +8,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
@@ -17,6 +19,7 @@ import javafx.stage.Stage;
 public class GameLoop extends Application {
   final int WATER_LEVEL = 200;
   final int MAX_THROW_POWER = 20;
+  final int REEL_IN_SPEED = 3;
   final double BOBBER_START_X = 100;
   final double BOBBER_START_Y = 100;
   final double BOBBER_SIZE = 10;
@@ -26,6 +29,7 @@ public class GameLoop extends Application {
   Group root;
   Bobber bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.BLUE);
   Boolean start = false;
+  Boolean reelingIn = false;
 
   // movement
   private double velocityX = 0;
@@ -40,12 +44,18 @@ public class GameLoop extends Application {
         return;
 
       velocityY += gravity;
+      if(reelingIn) {
+        velocityX -= REEL_IN_SPEED;
+        if(bobber.getPosX() <= 200){
+          resetBobber();
+        }
+      }
 
-      bobber.getSprite().setCenterY(bobber.getSprite().getCenterY() + velocityY);
-      bobber.getSprite().setCenterX(bobber.getSprite().getCenterX() + velocityX);
+      bobber.setPosX(bobber.getPosX() + velocityX);
+      bobber.setPosY(bobber.getPosY() + velocityY);
 
       // Water
-      if (bobber.getSprite().getCenterY() > WATER_LEVEL) {
+      if (bobber.getPosY() > WATER_LEVEL) {
         bobber.setPosY(WATER_LEVEL);
         velocityX = 0;
       }
@@ -62,6 +72,18 @@ public class GameLoop extends Application {
     controls(root);
     assets(root);
 
+    scene.setOnMousePressed(event -> {
+      if (event.getButton() == MouseButton.PRIMARY) { // Check for Left Click
+        reelingIn = true;
+      }
+    });
+
+    scene.setOnMouseReleased(event -> {
+      if (event.getButton() == MouseButton.PRIMARY) {
+        reelingIn = false;
+      }
+    });
+
     stage.setTitle("Mi Bombo");
     stage.setScene(scene);
     stage.show();
@@ -72,7 +94,10 @@ public class GameLoop extends Application {
     Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X, WATER_LEVEL);
     root.getChildren().add(waterSurface);
 
-    Rectangle shore = new Rectangle(WATER_LEVEL, 350, Color.GREEN);
+    Circle rodTop = new Circle(BOBBER_START_X, BOBBER_START_Y, 5, Color.RED);
+    root.getChildren().add(rodTop);
+
+    Rectangle shore = new Rectangle(200, 350, Color.GREEN);
     shore.setY(WATER_LEVEL);
     root.getChildren().add(shore);
   }
@@ -99,11 +124,17 @@ public class GameLoop extends Application {
     Button resetButton = new Button("RESET");
     resetButton.setLayoutX(RESOLUTION_X - 50);
     resetButton.setOnAction(event -> {
-      bobber.setPosX(BOBBER_START_X);
-      bobber.setPosY(BOBBER_START_Y);
-      start = false;
+      resetBobber();
     });
     root.getChildren().add(resetButton);
+  }
+
+  public void resetBobber(){
+    bobber.setPosX(BOBBER_START_X);
+    bobber.setPosY(BOBBER_START_Y);
+    velocityX = 0;
+    velocityY = 0;
+    start = false;
   }
 
   public static void main(String[] args){
