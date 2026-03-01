@@ -27,7 +27,6 @@ public class GameLoop extends Application {
   Bobber bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.BLUE);
   Boolean start = false;
 
-
   // movement
   private double velocityX = 0;
   private double velocityY = 0;
@@ -58,8 +57,27 @@ public class GameLoop extends Application {
   public void start(Stage stage) {
     root = new Group();
     Scene scene = new Scene(root, RESOLUTION_X, RESOLUTION_Y);
+    root.getChildren().add(bobber.getSprite());
 
-    // Controls
+    controls(root);
+    assets(root);
+
+    stage.setTitle("Mi Bombo");
+    stage.setScene(scene);
+    stage.show();
+    timer.start();
+  }
+
+  public void assets(Group root){
+    Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X, WATER_LEVEL);
+    root.getChildren().add(waterSurface);
+
+    Rectangle shore = new Rectangle(WATER_LEVEL, 350, Color.GREEN);
+    shore.setY(WATER_LEVEL);
+    root.getChildren().add(shore);
+  }
+
+  public void controls(Group root){
     Slider sliderX = new Slider(0, MAX_THROW_POWER, 0);
     sliderX.setLayoutY(WATER_LEVEL - 20);
     sliderX.setLayoutX(60);
@@ -86,21 +104,6 @@ public class GameLoop extends Application {
       start = false;
     });
     root.getChildren().add(resetButton);
-
-    // Graphics
-    Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X, WATER_LEVEL);
-    root.getChildren().add(waterSurface);
-
-    Rectangle shore = new Rectangle(200, 350, Color.GREEN);
-    shore.setY(WATER_LEVEL);
-    root.getChildren().add(shore);
-
-    root.getChildren().add(bobber.getSprite());
-
-    stage.setTitle("Mi Bombo");
-    stage.setScene(scene);
-    stage.show();
-    timer.start();
   }
 
   public static void main(String[] args){
