@@ -41,15 +41,7 @@ public class GameLoop extends Application {
       start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
       hook.move(GRAVITY, WATER_LEVEL, 100, bobber.getPosX());
 
-      // Draw fishline
-      // TODO ugly
-      rodBobberLine.setEndX(bobber.getPosX());
-      rodBobberLine.setEndY(bobber.getPosY());
-      bobberHookLine.setStartX(bobber.getPosX());
-      bobberHookLine.setStartY(bobber.getPosY());
-      bobberHookLine.setEndX(hook.getPosX());
-      bobberHookLine.setEndY(hook.getPosY());
-      
+      drawFishline();
     }
   };
 
@@ -114,15 +106,7 @@ public class GameLoop extends Application {
     resetButton.setOnAction(event -> {
       bobber.reset();
       hook.reset();
-      // TODO ugly
-      rodBobberLine.setEndX(BOBBER_START_X);
-      rodBobberLine.setEndY(BOBBER_START_Y);
-      bobberHookLine.setStartX(BOBBER_START_X);
-      bobberHookLine.setStartY(BOBBER_START_Y);
-      bobberHookLine.setEndX(BOBBER_START_X);
-      bobberHookLine.setEndY(BOBBER_START_Y);
-
-
+      drawFishline();
       start = false;
     });
     root.getChildren().add(resetButton);
@@ -138,6 +122,15 @@ public class GameLoop extends Application {
         reelingIn = false;
       }
     });
+  }
+
+  public void drawFishline(){
+    rodBobberLine.setEndX(bobber.getPosX());
+    rodBobberLine.setEndY(bobber.getPosY());
+    bobberHookLine.setStartX(bobber.getPosX());
+    bobberHookLine.setStartY(bobber.getPosY());
+    bobberHookLine.setEndX(hook.getPosX());
+    bobberHookLine.setEndY(hook.getPosY());
   }
 
   public static void main(String[] args){
