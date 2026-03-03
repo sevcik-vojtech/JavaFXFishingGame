@@ -34,10 +34,14 @@ public class Hook extends Movable{
     return sprite;
   }
 
-  public boolean move(double grav, int reelSpeed, int waterLevel, boolean reelingIn, boolean start){
+  public void move(double grav, int reelSpeed, int waterLevel, int lineLength, boolean reelingIn){
     // Slowed movement underwater
-    grav *= 0.5;
-    reelSpeed *= 0.5;
+    if(getPosY() > waterLevel){
+      grav *= 0.5;
+      reelSpeed *= 0.5;
+      setVelocityX(0);
+      setVelocityY(0);
+    }
 
     // Gravity
     setVelocityY(getVelocityY() + grav);
@@ -54,12 +58,10 @@ public class Hook extends Movable{
     setPosX(getPosX() + getVelocityX());
     setPosY(getPosY() + getVelocityY());
 
-    // Water
-    if (getPosY() > waterLevel) {
-      setPosY(waterLevel);
+    // Line length
+    if (getPosY() > waterLevel + lineLength) {
+      setPosY(waterLevel + lineLength);
       setVelocityX(0);
     }
-
-    return start;
   }
 }

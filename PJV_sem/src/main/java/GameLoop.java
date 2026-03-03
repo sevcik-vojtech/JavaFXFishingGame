@@ -24,6 +24,7 @@ public class GameLoop extends Application {
   final double GRAVITY = 0.5;
 
   Bobber bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.BLUE);
+  Hook hook = new Hook(BOBBER_START_X, BOBBER_START_Y, 5, Color.GREEN);
   Boolean start = false;
   Boolean reelingIn = false;
 
@@ -36,6 +37,13 @@ public class GameLoop extends Application {
 
       // changes start based on reelingIn
       start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
+      hook.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, 50, reelingIn);
+
+      // 'spawn' hook
+      /*if (bobber.getPosY() > WATER_LEVEL){
+        hook.setPosX(bobber.getPosX());
+        hook.setPosY(bobber.getPosY());
+      }*/
     }
   };
 
@@ -49,6 +57,7 @@ public class GameLoop extends Application {
     assets(root);
 
     root.getChildren().add(bobber.getSprite());
+    root.getChildren().add(hook.getSprite());
 
     stage.setTitle("Mi Bombo");
     stage.setScene(scene);
@@ -84,6 +93,8 @@ public class GameLoop extends Application {
       if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y){
         bobber.setVelocityX(sliderX.getValue());
         bobber.setVelocityY(sliderY.getValue() * -1);
+        hook.setVelocityX(sliderX.getValue());
+        hook.setVelocityY(sliderY.getValue() * -1);
         start = true;
       }
     });
@@ -93,6 +104,7 @@ public class GameLoop extends Application {
     resetButton.setLayoutX(RESOLUTION_X - 50);
     resetButton.setOnAction(event -> {
       bobber.reset();
+      hook.reset();
       start = false;
     });
     root.getChildren().add(resetButton);
