@@ -25,6 +25,8 @@ public class GameLoop extends Application {
 
   Bobber bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.BLUE);
   Hook hook = new Hook(BOBBER_START_X, BOBBER_START_Y, 5, Color.GREEN);
+  Line rodBobberLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
+  Line bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
   Boolean start = false;
   Boolean reelingIn = false;
 
@@ -37,13 +39,17 @@ public class GameLoop extends Application {
 
       // changes start based on reelingIn
       start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
-      hook.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, 50, reelingIn);
+      hook.move(GRAVITY, WATER_LEVEL, 100, bobber.getPosX());
 
-      // 'spawn' hook
-      /*if (bobber.getPosY() > WATER_LEVEL){
-        hook.setPosX(bobber.getPosX());
-        hook.setPosY(bobber.getPosY());
-      }*/
+      // Draw fishline
+      // TODO ugly
+      rodBobberLine.setEndX(bobber.getPosX());
+      rodBobberLine.setEndY(bobber.getPosY());
+      bobberHookLine.setStartX(bobber.getPosX());
+      bobberHookLine.setStartY(bobber.getPosY());
+      bobberHookLine.setEndX(hook.getPosX());
+      bobberHookLine.setEndY(hook.getPosY());
+      
     }
   };
 
@@ -75,6 +81,9 @@ public class GameLoop extends Application {
     Rectangle shore = new Rectangle(200, 350, Color.GREEN);
     shore.setY(WATER_LEVEL);
     root.getChildren().add(shore);
+
+    root.getChildren().add(rodBobberLine);
+    root.getChildren().add(bobberHookLine);
   }
 
   public void controls(Group root, Scene scene){
@@ -105,6 +114,15 @@ public class GameLoop extends Application {
     resetButton.setOnAction(event -> {
       bobber.reset();
       hook.reset();
+      // TODO ugly
+      rodBobberLine.setEndX(BOBBER_START_X);
+      rodBobberLine.setEndY(BOBBER_START_Y);
+      bobberHookLine.setStartX(BOBBER_START_X);
+      bobberHookLine.setStartY(BOBBER_START_Y);
+      bobberHookLine.setEndX(BOBBER_START_X);
+      bobberHookLine.setEndY(BOBBER_START_Y);
+
+
       start = false;
     });
     root.getChildren().add(resetButton);
