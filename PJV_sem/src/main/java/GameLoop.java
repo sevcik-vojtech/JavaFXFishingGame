@@ -34,7 +34,8 @@ public class GameLoop extends Application {
       if(!start)
         return;
 
-      bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
+      // changes start based on reelingIn
+      start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
     }
   };
 
@@ -91,7 +92,8 @@ public class GameLoop extends Application {
     Button resetButton = new Button("RESET");
     resetButton.setLayoutX(RESOLUTION_X - 50);
     resetButton.setOnAction(event -> {
-      bobber.reset(start);
+      bobber.reset();
+      start = false;
     });
     root.getChildren().add(resetButton);
 

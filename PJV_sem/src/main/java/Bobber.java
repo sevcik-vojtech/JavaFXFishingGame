@@ -51,35 +51,37 @@ public class Bobber {
     return sprite;
   }
 
-  public void reset(boolean start){
-    posX = startX;
-    posY = startY;
-    velocityX = 0;
-    velocityY = 0;
-    start = false;
+  public void reset(){
+    setPosX(startX);
+    setPosY(startY);
+    setVelocityX(0);
+    setVelocityY(0);
   }
 
-  public void move(double grav, int reelSpeed, int waterLevel, boolean reelingIn, boolean start){
+  public boolean move(double grav, int reelSpeed, int waterLevel, boolean reelingIn, boolean start){
     // Gravity
-    velocityY += grav;
+    setVelocityY(getVelocityY() + grav);
 
     // Reeling in
     if(reelingIn) {
-      velocityX -= reelSpeed;
-      if(posX <= 200){
-        reset(start);
+      setVelocityX(getVelocityX() - reelSpeed);
+      if(getPosX() <= 200){
+        reset();
+        start = false;
       }
     }
 
     // Move right/left
-    posX += velocityX;
-    posY += velocityY;
+    setPosX(getPosX() + getVelocityX());
+    setPosY(getPosY() + getVelocityY());
 
     // Water
-    if (posY > waterLevel) {
-      posY = waterLevel;
-      velocityX = 0;
+    if (getPosY() > waterLevel) {
+      setPosY(waterLevel);
+      setVelocityX(0);
     }
+
+    return start;
   }
 
 }
