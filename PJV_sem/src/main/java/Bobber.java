@@ -2,12 +2,17 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 public class Bobber {
-  private Double posX, posY;
+  private double posX, posY, velocityX, velocityY;
+  private final double startX, startY;
   private Circle sprite;
 
   Bobber(Double x, Double y, Double s, Color c){
     posX = x;
     posY = y;
+    startX = x;
+    startY = y;
+    velocityX = 0;
+    velocityY = 0;
     sprite = new Circle(x, y, s, c);
   }
 
@@ -19,6 +24,10 @@ public class Bobber {
     this.posY = posY;
     sprite.setCenterY(posY);
   }
+
+  public void setVelocityX(double vel){ velocityX = vel; }
+  public void setVelocityY(double vel){ velocityY = vel; }
+
   public void setSprite(Circle sprite) {
     this.sprite = sprite;
   }
@@ -30,13 +39,47 @@ public class Bobber {
     this.sprite.setRadius(s);
   }
 
-  public Double getPosX(){
+  public double getVelocityX(){ return velocityX; }
+  public double getVelocityY(){ return velocityY; }
+  public double getPosX(){
     return posX;
   }
-  public Double getPosY(){
+  public double getPosY(){
     return posY;
   }
   public Circle getSprite(){
     return sprite;
   }
+
+  public void reset(boolean start){
+    posX = startX;
+    posY = startY;
+    velocityX = 0;
+    velocityY = 0;
+    start = false;
+  }
+
+  public void move(double grav, int reelSpeed, int waterLevel, boolean reelingIn, boolean start){
+    // Gravity
+    velocityY += grav;
+
+    // Reeling in
+    if(reelingIn) {
+      velocityX -= reelSpeed;
+      if(posX <= 200){
+        reset(start);
+      }
+    }
+
+    // Move right/left
+    posX += velocityX;
+    posY += velocityY;
+
+    // Water
+    if (posY > waterLevel) {
+      posY = waterLevel;
+      velocityX = 0;
+    }
+  }
+
 }
