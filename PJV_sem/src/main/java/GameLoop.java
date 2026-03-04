@@ -36,7 +36,7 @@ public class GameLoop extends Application {
   private AnimationTimer timer = new AnimationTimer() {
     @Override
     public void handle(long now) {
-      fih.move(WATER_LEVEL, hook.getPosX(), hook.getPosY());
+      fih.move(hook.getPosX(), hook.getPosY());
       if(!start)
         return;
 
