@@ -53,7 +53,7 @@ public class Hook extends Movable{
       }
     }
 
-    // Move right/left
+    // Move right/left, up/down
     setPosX(getPosX() + getVelocityX());
     setPosY(getPosY() + getVelocityY());
 

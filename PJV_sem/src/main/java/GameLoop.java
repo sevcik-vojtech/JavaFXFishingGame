@@ -23,8 +23,10 @@ public class GameLoop extends Application {
   final int RESOLUTION_Y = 450;
   final double GRAVITY = 0.5;
 
-  Bobber bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.BLUE);
+  // TODO this should be in a constructor?
+  Bobber bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.RED);
   Hook hook = new Hook(BOBBER_START_X, BOBBER_START_Y, 5, Color.GREEN);
+  Fish fih = new Fish(400, 300, 10, "FIH", WATER_LEVEL, RESOLUTION_Y, 200, RESOLUTION_X);
   Line rodBobberLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
   Line bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
   Boolean start = false;
@@ -34,12 +36,14 @@ public class GameLoop extends Application {
   private AnimationTimer timer = new AnimationTimer() {
     @Override
     public void handle(long now) {
+      fih.move(WATER_LEVEL, hook.getPosX(), hook.getPosY());
       if(!start)
         return;
 
       // changes start based on reelingIn
       start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
       hook.move(GRAVITY, WATER_LEVEL, 100, bobber.getPosX());
+
 
       drawFishline();
     }
@@ -56,6 +60,7 @@ public class GameLoop extends Application {
 
     root.getChildren().add(bobber.getSprite());
     root.getChildren().add(hook.getSprite());
+    root.getChildren().add(fih.getSprite());
 
     stage.setTitle("Mi Bombo");
     stage.setScene(scene);
@@ -67,8 +72,8 @@ public class GameLoop extends Application {
     Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X, WATER_LEVEL);
     root.getChildren().add(waterSurface);
 
-    Circle rodTop = new Circle(BOBBER_START_X, BOBBER_START_Y, 5, Color.RED);
-    root.getChildren().add(rodTop);
+    //Circle rodTop = new Circle(BOBBER_START_X, BOBBER_START_Y, 5, Color.RED);
+    //root.getChildren().add(rodTop);
 
     Rectangle shore = new Rectangle(200, 350, Color.GREEN);
     shore.setY(WATER_LEVEL);
