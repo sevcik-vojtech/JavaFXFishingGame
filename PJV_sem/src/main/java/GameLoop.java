@@ -57,7 +57,7 @@ public class GameLoop extends Application {
     @Override
     public void handle(long now) {
     for(Fish f : fish){
-      f.move(hook.getPosX(), hook.getPosY());
+      f.move(hook);
     }
 
     if(!start)

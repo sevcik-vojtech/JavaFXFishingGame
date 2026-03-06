@@ -3,10 +3,12 @@ import javafx.scene.shape.Circle;
 
 public class Hook extends Movable{
   private Circle sprite;
+  boolean caught;
 
   Hook(double x, double y, double s, Color c){
     super(x, y);
     sprite = new Circle(x, y, s, c);
+    caught = false;
   }
 
   @Override
@@ -29,10 +31,12 @@ public class Hook extends Movable{
   public void setSpriteRadius(double s) {
     this.sprite.setRadius(s);
   }
+  public void setCaught(boolean c){ this.caught = c; }
 
   public Circle getSprite(){
     return sprite;
   }
+  public boolean getCaught(){ return this.caught; }
 
   public void move(double grav, int waterLevel, int lineLength, double bobberX){
     // Slowed movement underwater

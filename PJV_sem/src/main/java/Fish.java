@@ -10,6 +10,8 @@ public class Fish extends Movable {
   Circle sprite;
   boolean caught;
   double destX, destY;
+  private boolean isResting = false;
+  private long waitEndTime = 0;
   final double HOOK_TOLERANCE = 1;
   final double SEARCH_RADIUS = 30;
   final double WATER_LEVEL;
@@ -54,32 +56,47 @@ public class Fish extends Movable {
   public double getWeight(){ return weight; }
   public Circle getSprite(){ return sprite; }
 
-  public void move(double hookX, double hookY){
+  public void move(Hook hook){
     if(caught){
-      setPosX(hookX);
-      setPosY(hookY);
+      setPosX(hook.getPosX());
+      setPosY(hook.getPosY());
     }
 
     // get hooked
-    if(abs(getPosX() - hookX) < HOOK_TOLERANCE &&
-       abs(getPosY() - hookY) < HOOK_TOLERANCE){
+    if(abs(getPosX() - hook.getPosX()) < HOOK_TOLERANCE &&
+       abs(getPosY() - hook.getPosY()) < HOOK_TOLERANCE &&
+       !hook.getCaught()){
       caught = true;
+      hook.setCaught(true);
       return;
     }
 
     // follow hook
-    if(abs(getPosX() - hookX) < SEARCH_RADIUS &&
-       abs(getPosY() - hookY) < SEARCH_RADIUS){
-      destX = hookX;
-      destY = hookY;
+    if(abs(getPosX() - hook.getPosX()) < SEARCH_RADIUS &&
+       abs(getPosY() - hook.getPosY()) < SEARCH_RADIUS &&
+       !hook.getCaught()){
+      destX = hook.getPosX();
+      destY = hook.getPosY();
     }
+    else if(isResting){
+      if(System.currentTimeMillis() < waitEndTime){ // Still waiting
+        return;
+      }
+      else{ // Waiting ended
+        isResting = false;
+        destX = ThreadLocalRandom.current().nextInt((int) BOUND_L, (int) BOUND_R + 1);
+        destY = ThreadLocalRandom.current().nextInt((int) WATER_LEVEL, (int) FLOOR_LEVEL + 1);
+      }
+    }
+    else if(abs(getPosX() - destX) < HOOK_TOLERANCE && // AI
+            abs(getPosY() - destY) < HOOK_TOLERANCE){  // in dest => randomly choose new dest
+      isResting = true;
+      int waitDuration = ThreadLocalRandom.current().nextInt(1000, 3001); // Waits 1 - 3 s
+      waitEndTime = System.currentTimeMillis() + waitDuration;
 
-    // AI
-    // in dest => randomly choose new dest
-    else if(abs(getPosX() - destX) < HOOK_TOLERANCE &&
-            abs(getPosY() - destY) < HOOK_TOLERANCE){
-      destX = ThreadLocalRandom.current().nextInt((int) BOUND_L, (int) BOUND_R + 1);
-      destY = ThreadLocalRandom.current().nextInt((int) WATER_LEVEL, (int) FLOOR_LEVEL + 1);
+      setVelocityX(0);
+      setVelocityY(0);
+      return;
     }
 
     // set velocity to dest
