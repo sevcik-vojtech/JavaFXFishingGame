@@ -12,10 +12,11 @@ public class Fish extends Movable {
   double destX, destY;
   private boolean isResting = false;
   private long waitEndTime = 0;
+
   final double HOOK_TOLERANCE = 1;
   final double SEARCH_RADIUS = 30;
-  final double WATER_LEVEL;
-  final double FLOOR_LEVEL;
+  final double BOUND_T;
+  final double BOUND_B;
   final double BOUND_L;
   final double BOUND_R;
   final double MOVEMENT_SPEED;
@@ -28,8 +29,8 @@ public class Fish extends Movable {
     caught = false;
     destX = x;
     destY = y;
-    WATER_LEVEL = wl;
-    FLOOR_LEVEL = fl;
+    BOUND_T = wl;
+    BOUND_B = fl;
     BOUND_L = bl;
     BOUND_R = br;
     MOVEMENT_SPEED = 1;
@@ -85,13 +86,13 @@ public class Fish extends Movable {
       else{ // Waiting ended
         isResting = false;
         destX = ThreadLocalRandom.current().nextInt((int) BOUND_L, (int) BOUND_R + 1);
-        destY = ThreadLocalRandom.current().nextInt((int) WATER_LEVEL, (int) FLOOR_LEVEL + 1);
+        destY = ThreadLocalRandom.current().nextInt((int) BOUND_T, (int) BOUND_B + 1);
       }
     }
     else if(abs(getPosX() - destX) < HOOK_TOLERANCE && // AI
             abs(getPosY() - destY) < HOOK_TOLERANCE){  // in dest => randomly choose new dest
       isResting = true;
-      int waitDuration = ThreadLocalRandom.current().nextInt(1000, 3001); // Waits 1 - 3 s
+      int waitDuration = ThreadLocalRandom.current().nextInt(0, 3000 + 1); // Waits 0 - 3 s
       waitEndTime = System.currentTimeMillis() + waitDuration;
 
       setVelocityX(0);
@@ -103,8 +104,10 @@ public class Fish extends Movable {
     double diffX = destX - getPosX();
     double diffY = destY - getPosY();
     double distance = Math.sqrt(diffX * diffX + diffY * diffY);
-    setVelocityX((diffX / distance) * MOVEMENT_SPEED);
-    setVelocityY((diffY / distance) * MOVEMENT_SPEED);
+    double speedModX = ThreadLocalRandom.current().nextInt(5, 10 + 1);
+    double speedModY = ThreadLocalRandom.current().nextInt(5, 10 + 1);
+    setVelocityX((diffX / distance) * MOVEMENT_SPEED * (speedModX / 10));
+    setVelocityY((diffY / distance) * MOVEMENT_SPEED * (speedModY / 10));
 
     // move based on velocity
     setPosX(getPosX() + getVelocityX());

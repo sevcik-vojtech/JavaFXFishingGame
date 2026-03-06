@@ -14,16 +14,6 @@ import java.util.ArrayList;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class GameLoop extends Application {
-  final int WATER_LEVEL = 200;
-  final int MAX_THROW_POWER = 20;
-  final int REEL_IN_SPEED = 3;
-  final double BOBBER_START_X = 100;
-  final double BOBBER_START_Y = 100;
-  final double BOBBER_SIZE = 10;
-  final int RESOLUTION_X = 800;
-  final int RESOLUTION_Y = 450;
-  final double GRAVITY = 0.5;
-
   Group root;
   Scene scene;
   Bobber bobber;
@@ -34,6 +24,16 @@ public class GameLoop extends Application {
   Line bobberHookLine;
   boolean start;
   boolean reelingIn;
+
+  final int WATER_LEVEL = 200;
+  final int MAX_THROW_POWER = 20;
+  final int REEL_IN_SPEED = 3;
+  final double BOBBER_START_X = 100;
+  final double BOBBER_START_Y = 100;
+  final double BOBBER_SIZE = 10;
+  final int RESOLUTION_X = 800;
+  final int RESOLUTION_Y = 450;
+  final double GRAVITY = 0.5;
 
   public GameLoop(){
     super();
