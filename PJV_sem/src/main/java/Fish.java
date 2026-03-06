@@ -70,25 +70,24 @@ public class Fish extends Movable {
     // follow hook
     if(abs(getPosX() - hookX) < SEARCH_RADIUS &&
        abs(getPosY() - hookY) < SEARCH_RADIUS){
-      setVelocityX((getPosX() - hookX) * -0.1);
-      setVelocityY((getPosY() - hookY) * -0.1);
+      destX = hookX;
+      destY = hookY;
     }
-    else{ // AI
-      // in dest => new dest
-      if(abs(getPosX() - destX) < HOOK_TOLERANCE &&
-         abs(getPosY() - destY) < HOOK_TOLERANCE){
-        destX = ThreadLocalRandom.current().nextInt((int) BOUND_L, (int) BOUND_R + 1);
-        destY = ThreadLocalRandom.current().nextInt((int) WATER_LEVEL, (int) FLOOR_LEVEL + 1);
-      }
 
-      // move to dest
-      double diffX = destX - getPosX();
-      double diffY = destY - getPosY();
-      double distance = Math.sqrt(diffX * diffX + diffY * diffY);
-
-      setVelocityX((diffX / distance) * MOVEMENT_SPEED);
-      setVelocityY((diffY / distance) * MOVEMENT_SPEED);
+    // AI
+    // in dest => randomly choose new dest
+    else if(abs(getPosX() - destX) < HOOK_TOLERANCE &&
+            abs(getPosY() - destY) < HOOK_TOLERANCE){
+      destX = ThreadLocalRandom.current().nextInt((int) BOUND_L, (int) BOUND_R + 1);
+      destY = ThreadLocalRandom.current().nextInt((int) WATER_LEVEL, (int) FLOOR_LEVEL + 1);
     }
+
+    // set velocity to dest
+    double diffX = destX - getPosX();
+    double diffY = destY - getPosY();
+    double distance = Math.sqrt(diffX * diffX + diffY * diffY);
+    setVelocityX((diffX / distance) * MOVEMENT_SPEED);
+    setVelocityY((diffY / distance) * MOVEMENT_SPEED);
 
     // move based on velocity
     setPosX(getPosX() + getVelocityX());
