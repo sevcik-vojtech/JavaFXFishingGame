@@ -7,10 +7,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Slider;
 import javafx.scene.input.MouseButton;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import java.util.ArrayList;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class GameLoop extends Application {
   final int WATER_LEVEL = 200;
@@ -23,44 +24,64 @@ public class GameLoop extends Application {
   final int RESOLUTION_Y = 450;
   final double GRAVITY = 0.5;
 
-  // TODO this should be in a constructor?
-  Bobber bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.RED);
-  Hook hook = new Hook(BOBBER_START_X, BOBBER_START_Y, 5, Color.GREEN);
-  Fish fih = new Fish(400, 300, 10, "FIH", WATER_LEVEL, RESOLUTION_Y, 200, RESOLUTION_X);
-  Line rodBobberLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
-  Line bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
-  Boolean start = false;
-  Boolean reelingIn = false;
+  Group root;
+  Scene scene;
+  Bobber bobber;
+  Hook hook;
+  ArrayList<Fish> fish;
+  ArrayList<Fish> caughtFish;
+  Line rodBobberLine;
+  Line bobberHookLine;
+  boolean start;
+  boolean reelingIn;
+
+  public GameLoop(){
+    super();
+    root = new Group();
+    scene = new Scene(root, RESOLUTION_X, RESOLUTION_Y);
+    bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.RED);
+    hook = new Hook(BOBBER_START_X, BOBBER_START_Y, 5, Color.GREEN);
+    fish = new ArrayList<>();
+    caughtFish = new ArrayList<>();
+    rodBobberLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
+    bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
+    start = false;
+    reelingIn = false;
+
+    generateFish(10, "Bass", WATER_LEVEL, RESOLUTION_Y, 200, RESOLUTION_X);
+  }
+
 
   // movement handler
   private AnimationTimer timer = new AnimationTimer() {
     @Override
     public void handle(long now) {
-      fih.move(hook.getPosX(), hook.getPosY());
-      if(!start)
-        return;
+    for(Fish f : fish){
+      f.move(hook.getPosX(), hook.getPosY());
+    }
 
-      // changes start based on reelingIn
-      start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
-      hook.move(GRAVITY, WATER_LEVEL, 100, bobber.getPosX());
+    if(!start)
+      return;
 
+    // changes start based on reelingIn
+    start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
+    hook.move(GRAVITY, WATER_LEVEL, 100, bobber.getPosX());
 
-      drawFishline();
+    drawFishline();
     }
   };
 
   // Scene
   @Override
   public void start(Stage stage) {
-    Group root = new Group();
-    Scene scene = new Scene(root, RESOLUTION_X, RESOLUTION_Y);
-
     controls(root, scene);
     assets(root);
 
     root.getChildren().add(bobber.getSprite());
     root.getChildren().add(hook.getSprite());
-    root.getChildren().add(fih.getSprite());
+    for(Fish f : fish){
+      root.getChildren().add(f.getSprite());
+    }
 
     stage.setTitle("Mi Bombo");
     stage.setScene(scene);
@@ -71,9 +92,6 @@ public class GameLoop extends Application {
   public void assets(Group root){
     Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X, WATER_LEVEL);
     root.getChildren().add(waterSurface);
-
-    //Circle rodTop = new Circle(BOBBER_START_X, BOBBER_START_Y, 5, Color.RED);
-    //root.getChildren().add(rodTop);
 
     Rectangle shore = new Rectangle(200, 350, Color.GREEN);
     shore.setY(WATER_LEVEL);
@@ -136,6 +154,16 @@ public class GameLoop extends Application {
     bobberHookLine.setStartY(bobber.getPosY());
     bobberHookLine.setEndX(hook.getPosX());
     bobberHookLine.setEndY(hook.getPosY());
+  }
+
+  public void generateFish(int n, String species, double boundT,
+                           double boundB, double boundL, double boundR){
+    for(int i = 0; i < n; i++){
+      double destX = ThreadLocalRandom.current().nextInt((int) boundL, (int) boundR + 1);
+      double destY = ThreadLocalRandom.current().nextInt((int) boundT, (int) boundB + 1);
+      Fish f = new Fish(destX, destY, 10, species, boundT, boundB, boundL, boundR);
+      fish.add(f);
+    }
   }
 
   public static void main(String[] args){
