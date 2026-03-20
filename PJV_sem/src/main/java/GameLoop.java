@@ -37,6 +37,8 @@ public class GameLoop extends Application {
   final int RESOLUTION_Y = 720;
   final double GRAVITY = 0.5;
   final double INITIAL_LINE_LENGTH = 40;
+  final double BANK_POS = 200;
+  final double BANK_HEIGHT = 20;
 
   public GameLoop(){
     super();
@@ -70,6 +72,7 @@ public class GameLoop extends Application {
     // changes start based on reelingIn
     start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
     hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY());
+    updateCamera(hook.getPosX(), hook.getPosY());
 
     // Catch reeled in fish
     if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y && hook.getCaught()){
@@ -102,10 +105,13 @@ public class GameLoop extends Application {
   }
 
   public void assets(Group root){
-    Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X, WATER_LEVEL);
+    Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X * 10, WATER_LEVEL);
     root.getChildren().add(waterSurface);
 
-    Rectangle shore = new Rectangle(200, RESOLUTION_Y, Color.GREEN);
+    Rectangle shore = new Rectangle(-(BANK_POS - (double)RESOLUTION_X/4),
+                                 WATER_LEVEL - BANK_HEIGHT + (RESOLUTION_Y - (WATER_LEVEL - BANK_HEIGHT))/2,
+            (double)RESOLUTION_X / 2,
+            RESOLUTION_Y - (WATER_LEVEL - BANK_HEIGHT));
     shore.setY(WATER_LEVEL);
     root.getChildren().add(shore);
 
@@ -188,6 +194,15 @@ public class GameLoop extends Application {
       lineLength = sliderLength;
       start = true;
     }
+  }
+
+  public void updateCamera(double hookX, double hookY) {
+    double tx = ((double)RESOLUTION_X / 2) - hookX;
+    double ty = ((double)RESOLUTION_Y / 2) - hookY;
+
+    // Apply the movement to the world container
+    root.setTranslateX(tx);
+    root.setTranslateY(ty);
   }
 }
 
