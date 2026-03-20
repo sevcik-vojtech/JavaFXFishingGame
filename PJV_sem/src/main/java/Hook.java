@@ -41,7 +41,7 @@ public class Hook extends Movable{
   public boolean getCaught(){ return this.caught; }
   public Fish getCaughtFish(){ return caughtFish; }
 
-  public void move(double grav, int waterLevel, double lineLength, double bobberX, double bobberY){
+  public void move(double grav, double waterLevel, double lineLength, double bobberX, double bobberY){
     // Slowed movement underwater
     grav *= 0.3;
     if(getPosY() > waterLevel){
@@ -56,7 +56,7 @@ public class Hook extends Movable{
     // Reeling in
     if(bobberX != getPosX()) {
       setVelocityX((getPosX() - bobberX) * -0.1);
-      if(bobberX <= 200){
+      if(bobberX <= 240){
         reset();
       }
     }

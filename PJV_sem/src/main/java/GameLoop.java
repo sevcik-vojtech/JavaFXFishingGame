@@ -6,6 +6,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Slider;
 import javafx.scene.input.MouseButton;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
@@ -15,6 +17,8 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class GameLoop extends Application {
   Group root;
+  Group uiLayer;
+  Pane rootPlusUi;
   Scene scene;
   Bobber bobber;
   Hook hook;
@@ -27,23 +31,26 @@ public class GameLoop extends Application {
   double maxLineLength;
   double lineLength = 0;
 
-  final int WATER_LEVEL = 200;
-  final int MAX_THROW_POWER = 20;
-  final int REEL_IN_SPEED = 3;
-  final double BOBBER_START_X = 100;
-  final double BOBBER_START_Y = 100;
-  final double BOBBER_SIZE = 10;
   final int RESOLUTION_X = 1280;
   final int RESOLUTION_Y = 720;
+  final int MAX_THROW_POWER = 20;
+  final int REEL_IN_SPEED = 3;
+  final double BOBBER_START_X = 200;
+  final double BOBBER_START_Y = 200;
+  final double WATER_LEVEL = BOBBER_START_Y + 150;
+  final double FLOOR_LEVEL = BOBBER_START_Y + 1000;
+  final double OPPOSITE_BANK = 10000;
+  final double BOBBER_SIZE = 10;
   final double GRAVITY = 0.5;
   final double INITIAL_LINE_LENGTH = 40;
-  final double BANK_POS = 200;
-  final double BANK_HEIGHT = 20;
 
   public GameLoop(){
     super();
     root = new Group();
-    scene = new Scene(root, RESOLUTION_X, RESOLUTION_Y);
+    uiLayer = new Group();
+    rootPlusUi = new Pane();
+    rootPlusUi.getChildren().addAll(root, uiLayer);
+    scene = new Scene(rootPlusUi, RESOLUTION_X, RESOLUTION_Y);
     bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.RED);
     hook = new Hook(BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH, 5, Color.GREEN);
     fish = new ArrayList<>();
@@ -54,7 +61,8 @@ public class GameLoop extends Application {
     reelingIn = false;
     maxLineLength = RESOLUTION_Y - WATER_LEVEL;
 
-    generateFish(10, "Bass", WATER_LEVEL, RESOLUTION_Y, 200, RESOLUTION_X);
+    generateFish(10, "Bass", WATER_LEVEL, FLOOR_LEVEL, BOBBER_START_X + 40, OPPOSITE_BANK);
+    updateCamera(hook.getPosX(), hook.getPosY());
   }
 
 
@@ -89,8 +97,8 @@ public class GameLoop extends Application {
   // Scene
   @Override
   public void start(Stage stage) {
-    controls(root, scene);
-    assets(root);
+    controls();
+    assets();
 
     root.getChildren().add(bobber.getSprite());
     root.getChildren().add(hook.getSprite());
@@ -104,25 +112,24 @@ public class GameLoop extends Application {
     timer.start();
   }
 
-  public void assets(Group root){
-    Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X * 10, WATER_LEVEL);
+  public void assets(){
+    Line waterSurface = new Line(BOBBER_START_X, WATER_LEVEL, OPPOSITE_BANK, WATER_LEVEL);
     root.getChildren().add(waterSurface);
 
-    Rectangle shore = new Rectangle(-(BANK_POS - (double)RESOLUTION_X/4),
-                                 WATER_LEVEL - BANK_HEIGHT + (RESOLUTION_Y - (WATER_LEVEL - BANK_HEIGHT))/2,
-            (double)RESOLUTION_X / 2,
-            RESOLUTION_Y - (WATER_LEVEL - BANK_HEIGHT));
-    shore.setY(WATER_LEVEL);
+    Rectangle shore = new Rectangle(BOBBER_START_X + 1040, FLOOR_LEVEL, Color.GREEN);
+    shore.setX(-1000);
+    shore.setY(BOBBER_START_Y + 100);
     root.getChildren().add(shore);
 
     root.getChildren().add(rodBobberLine);
     root.getChildren().add(bobberHookLine);
   }
 
-  public void controls(Group root, Scene scene){
+  public void controls(){
     Slider sliderX = new Slider(0, MAX_THROW_POWER, 0);
     sliderX.setLayoutY(WATER_LEVEL - 20);
     sliderX.setLayoutX(60);
+    sliderX.setLayoutY(BOBBER_START_Y + 80);
     root.getChildren().add(sliderX);
 
     Slider sliderY = new Slider(0, MAX_THROW_POWER, 0);
@@ -141,8 +148,9 @@ public class GameLoop extends Application {
       hook.reset();
       drawFishline();
       start = false;
+      updateCamera(hook.getPosX(), hook.getPosY());
     });
-    root.getChildren().add(resetButton);
+    uiLayer.getChildren().add(resetButton);
 
     scene.setOnMousePressed(event -> {
       if (event.getButton() == MouseButton.PRIMARY) { // Check for Left Click
@@ -181,10 +189,6 @@ public class GameLoop extends Application {
     }
   }
 
-  public static void main(String[] args){
-    launch();
-  }
-
   void castRod(double sliderX, double sliderY, double sliderLength){
     if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y){
       bobber.setVelocityX(sliderX);
@@ -203,6 +207,10 @@ public class GameLoop extends Application {
     // Apply the movement to the world container
     root.setTranslateX(tx);
     root.setTranslateY(ty);
+  }
+
+  public static void main(String[] args){
+    launch();
   }
 }
 
