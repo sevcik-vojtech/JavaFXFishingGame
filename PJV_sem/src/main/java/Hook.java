@@ -41,12 +41,13 @@ public class Hook extends Movable{
   public boolean getCaught(){ return this.caught; }
   public Fish getCaughtFish(){ return caughtFish; }
 
-  public void move(double grav, int waterLevel, int lineLength, double bobberX, double bobberY){
+  public void move(double grav, int waterLevel, double lineLength, double bobberX, double bobberY){
     // Slowed movement underwater
+    grav *= 0.3;
     if(getPosY() > waterLevel){
-      grav *= 0.5;
-      setVelocityX(0);
-      setVelocityY(1);
+
+      //setVelocityX(0);
+      //setVelocityY(1);
     }
 
     // Gravity

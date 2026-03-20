@@ -1,5 +1,7 @@
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+
+import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static java.lang.Math.abs;
@@ -126,6 +128,11 @@ public class Fish extends Movable {
 
     Fish f = (Fish) o;
     return id == f.id;
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(id);
   }
 }
 

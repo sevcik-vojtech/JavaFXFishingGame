@@ -24,6 +24,8 @@ public class GameLoop extends Application {
   Line bobberHookLine;
   boolean start;
   boolean reelingIn;
+  double maxLineLength;
+  double lineLength = 0;
 
   final int WATER_LEVEL = 200;
   final int MAX_THROW_POWER = 20;
@@ -48,13 +50,14 @@ public class GameLoop extends Application {
     bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH);
     start = false;
     reelingIn = false;
+    maxLineLength = RESOLUTION_Y - WATER_LEVEL;
 
     generateFish(10, "Bass", WATER_LEVEL, RESOLUTION_Y, 200, RESOLUTION_X);
   }
 
 
   // movement handler
-  private AnimationTimer timer = new AnimationTimer() {
+  private final AnimationTimer timer = new AnimationTimer() {
     @Override
     public void handle(long now) {
     for(Fish f : fish){
@@ -66,7 +69,7 @@ public class GameLoop extends Application {
 
     // changes start based on reelingIn
     start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
-    hook.move(GRAVITY, WATER_LEVEL, 100, bobber.getPosX(), bobber.getPosY());
+    hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY());
 
     // Catch reeled in fish
     if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y && hook.getCaught()){
@@ -92,7 +95,7 @@ public class GameLoop extends Application {
       root.getChildren().add(f.getSprite());
     }
 
-    stage.setTitle("Mi Bombo");
+    stage.setTitle("Mr. McHoppins' rainy day");
     stage.setScene(scene);
     stage.show();
     timer.start();
@@ -120,18 +123,10 @@ public class GameLoop extends Application {
     sliderY.setOrientation(Orientation.VERTICAL);
     root.getChildren().add(sliderY);
 
-    Button startButton = new Button("YEET!");
-    startButton.setLayoutY(WATER_LEVEL - 30);
-    startButton.setOnAction(event -> {
-      if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y){
-        bobber.setVelocityX(sliderX.getValue());
-        bobber.setVelocityY(sliderY.getValue() * -1);
-        hook.setVelocityX(sliderX.getValue());
-        hook.setVelocityY(sliderY.getValue() * -1);
-        start = true;
-      }
-    });
-    root.getChildren().add(startButton);
+    Slider sliderLength = new Slider(0, maxLineLength, 0);
+    sliderLength.setLayoutX(120);
+    sliderLength.setOrientation(Orientation.VERTICAL);
+    root.getChildren().add(sliderLength);
 
     Button resetButton = new Button("RESET");
     resetButton.setLayoutX(RESOLUTION_X - 50);
@@ -145,7 +140,12 @@ public class GameLoop extends Application {
 
     scene.setOnMousePressed(event -> {
       if (event.getButton() == MouseButton.PRIMARY) { // Check for Left Click
-        reelingIn = true;
+        if(start){
+          reelingIn = true;
+        }
+        else{
+          castRod(sliderX.getValue(), sliderY.getValue(), sliderLength.getValue());
+        }
       }
     });
 
@@ -177,6 +177,17 @@ public class GameLoop extends Application {
 
   public static void main(String[] args){
     launch();
+  }
+
+  void castRod(double sliderX, double sliderY, double sliderLength){
+    if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y){
+      bobber.setVelocityX(sliderX);
+      bobber.setVelocityY(sliderY * -1);
+      hook.setVelocityX(sliderX);
+      hook.setVelocityY(sliderY * -1);
+      lineLength = sliderLength;
+      start = true;
+    }
   }
 }
 
