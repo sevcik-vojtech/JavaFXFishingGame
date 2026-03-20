@@ -31,20 +31,21 @@ public class GameLoop extends Application {
   final double BOBBER_START_X = 100;
   final double BOBBER_START_Y = 100;
   final double BOBBER_SIZE = 10;
-  final int RESOLUTION_X = 800;
-  final int RESOLUTION_Y = 450;
+  final int RESOLUTION_X = 1280;
+  final int RESOLUTION_Y = 720;
   final double GRAVITY = 0.5;
+  final double INITIAL_LINE_LENGTH = 40;
 
   public GameLoop(){
     super();
     root = new Group();
     scene = new Scene(root, RESOLUTION_X, RESOLUTION_Y);
     bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.RED);
-    hook = new Hook(BOBBER_START_X, BOBBER_START_Y, 5, Color.GREEN);
+    hook = new Hook(BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH, 5, Color.GREEN);
     fish = new ArrayList<>();
     caughtFish = new ArrayList<>();
     rodBobberLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
-    bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
+    bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH);
     start = false;
     reelingIn = false;
 
@@ -65,7 +66,15 @@ public class GameLoop extends Application {
 
     // changes start based on reelingIn
     start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
-    hook.move(GRAVITY, WATER_LEVEL, 100, bobber.getPosX());
+    hook.move(GRAVITY, WATER_LEVEL, 100, bobber.getPosX(), bobber.getPosY());
+
+    // Catch reeled in fish
+    if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y && hook.getCaught()){
+      hook.setCaught(false);
+      caughtFish.add(hook.getCaughtFish());
+      fish.remove(hook.getCaughtFish());
+      root.getChildren().remove(hook.getCaughtFish().getSprite());
+    }
 
     drawFishline();
     }
@@ -93,7 +102,7 @@ public class GameLoop extends Application {
     Line waterSurface = new Line(0, WATER_LEVEL, RESOLUTION_X, WATER_LEVEL);
     root.getChildren().add(waterSurface);
 
-    Rectangle shore = new Rectangle(200, 350, Color.GREEN);
+    Rectangle shore = new Rectangle(200, RESOLUTION_Y, Color.GREEN);
     shore.setY(WATER_LEVEL);
     root.getChildren().add(shore);
 
@@ -161,7 +170,7 @@ public class GameLoop extends Application {
     for(int i = 0; i < n; i++){
       double destX = ThreadLocalRandom.current().nextInt((int) boundL, (int) boundR + 1);
       double destY = ThreadLocalRandom.current().nextInt((int) boundT, (int) boundB + 1);
-      Fish f = new Fish(destX, destY, 10, species, boundT, boundB, boundL, boundR);
+      Fish f = new Fish(destX, destY, i, 10, species, boundT, boundB, boundL, boundR);
       fish.add(f);
     }
   }

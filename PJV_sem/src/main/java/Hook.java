@@ -4,6 +4,7 @@ import javafx.scene.shape.Circle;
 public class Hook extends Movable{
   private Circle sprite;
   boolean caught;
+  Fish caughtFish;
 
   Hook(double x, double y, double s, Color c){
     super(x, y);
@@ -32,13 +33,15 @@ public class Hook extends Movable{
     this.sprite.setRadius(s);
   }
   public void setCaught(boolean c){ this.caught = c; }
+  public void setCaughtFish(Fish c){ this.caughtFish = c; }
 
   public Circle getSprite(){
     return sprite;
   }
   public boolean getCaught(){ return this.caught; }
+  public Fish getCaughtFish(){ return caughtFish; }
 
-  public void move(double grav, int waterLevel, int lineLength, double bobberX){
+  public void move(double grav, int waterLevel, int lineLength, double bobberX, double bobberY){
     // Slowed movement underwater
     if(getPosY() > waterLevel){
       grav *= 0.5;
@@ -50,11 +53,15 @@ public class Hook extends Movable{
     setVelocityY(getVelocityY() + grav);
 
     // Reeling in
-    if(bobberX < getPosX()) {
+    if(bobberX != getPosX()) {
       setVelocityX((getPosX() - bobberX) * -0.1);
       if(bobberX <= 200){
         reset();
       }
+    }
+
+    if(bobberY + lineLength != getPosY()) {
+      setVelocityY((getPosY() - bobberY - lineLength) * -0.1);
     }
 
     // Move right/left, up/down
@@ -66,5 +73,15 @@ public class Hook extends Movable{
       setPosY(waterLevel + lineLength);
       setVelocityX(0);
     }
+  }
+
+
+  @Override
+  public void reset(){
+    setPosX(startX);
+    setPosY(startY);
+    setVelocityX(0);
+    setVelocityY(0);
+    caught = false;
   }
 }

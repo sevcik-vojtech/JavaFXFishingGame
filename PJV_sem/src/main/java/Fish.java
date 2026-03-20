@@ -12,6 +12,7 @@ public class Fish extends Movable {
   double destX, destY;
   private boolean isResting = false;
   private long waitEndTime = 0;
+  int id;
 
   final double HOOK_TOLERANCE = 1;
   final double SEARCH_RADIUS = 30;
@@ -21,8 +22,9 @@ public class Fish extends Movable {
   final double BOUND_R;
   final double MOVEMENT_SPEED;
 
-  Fish(double x, double y, double w, String s, double wl, double fl, double bl, double br){
+  Fish(double x, double y, int i, double w, String s, double wl, double fl, double bl, double br){
     super(x, y);
+    id = i;
     species = s;
     weight = w;
     sprite = new Circle(x, y, 5, Color.BLUE);
@@ -52,10 +54,12 @@ public class Fish extends Movable {
   public void setSpriteRadius(double s) { this.sprite.setRadius(s); }
   public void setSpecies(String s) { this.species = s; }
   public void setWeight(double w) { this.weight = w; }
+  public void setId(int i) { this.id = i; }
 
   public String getSpecies(){ return species; }
   public double getWeight(){ return weight; }
   public Circle getSprite(){ return sprite; }
+  public int getId(){ return id; }
 
   public void move(Hook hook){
     if(caught){
@@ -69,6 +73,7 @@ public class Fish extends Movable {
        !hook.getCaught()){
       caught = true;
       hook.setCaught(true);
+      hook.setCaughtFish(this);
       return;
     }
 
@@ -112,6 +117,15 @@ public class Fish extends Movable {
     // move based on velocity
     setPosX(getPosX() + getVelocityX());
     setPosY(getPosY() + getVelocityY());
+  }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
+
+    Fish f = (Fish) o;
+    return id == f.id;
   }
 }
 
