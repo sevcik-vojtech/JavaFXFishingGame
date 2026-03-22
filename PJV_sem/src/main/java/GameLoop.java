@@ -16,30 +16,41 @@ import java.util.ArrayList;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class GameLoop extends Application {
+  // Scene
   Group root;
   Group uiLayer;
   Pane rootPlusUi;
   Scene scene;
+
+  // Entities
   Bobber bobber;
   Hook hook;
   ArrayList<Fish> fish;
   FishBasket fishBasket;
+
+  // Assets
   Line rodBobberLine;
   Line bobberHookLine;
+  Label basketLabel;
+
+  // States
   boolean start;
   boolean reelingIn;
-  double maxLineLength;
-  double lineLength = 0;
-  Label basket;
+  boolean market = false;
 
+  // Attributes
+  double maxLineLength = 500;
+  double lineLength = 0;
+  int reelInSpeed = 3;
+  int maxThrowPower = 20;
+
+  // Constants
   final int RESOLUTION_X = 1280;
   final int RESOLUTION_Y = 720;
-  final int MAX_THROW_POWER = 20;
-  final int REEL_IN_SPEED = 3;
   final double BOBBER_START_X = 200;
   final double BOBBER_START_Y = 200;
   final double WATER_LEVEL = BOBBER_START_Y + 150;
-  final double FLOOR_LEVEL = BOBBER_START_Y + 1000;
+  final double FLOOR_LEVEL = WATER_LEVEL + 10000;
   final double OPPOSITE_BANK = 10000;
   final double BOBBER_SIZE = 10;
   final double GRAVITY = 0.5;
@@ -60,12 +71,10 @@ public class GameLoop extends Application {
     bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH);
     start = false;
     reelingIn = false;
-    maxLineLength = RESOLUTION_Y - WATER_LEVEL;
 
-    generateFish(100, "Bass", WATER_LEVEL, FLOOR_LEVEL, BOBBER_START_X + 40, OPPOSITE_BANK);
+    generateFish();
     updateCamera(hook.getPosX(), hook.getPosY());
   }
-
 
   // movement handler
   private final AnimationTimer timer = new AnimationTimer() {
@@ -79,7 +88,7 @@ public class GameLoop extends Application {
       return;
 
     // changes start based on reelingIn
-    start = bobber.move(GRAVITY, REEL_IN_SPEED, WATER_LEVEL, reelingIn, start);
+    start = bobber.move(GRAVITY, reelInSpeed, WATER_LEVEL, reelingIn, start);
     hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY());
     updateCamera(hook.getPosX(), hook.getPosY());
 
@@ -118,26 +127,27 @@ public class GameLoop extends Application {
     Line waterSurface = new Line(BOBBER_START_X, WATER_LEVEL, OPPOSITE_BANK, WATER_LEVEL);
     root.getChildren().add(waterSurface);
 
-    Rectangle shore = new Rectangle(BOBBER_START_X + 1040, FLOOR_LEVEL, Color.GREEN);
-    shore.setX(-1000);
+    Rectangle shore = new Rectangle(BOBBER_START_X + 10040, FLOOR_LEVEL, Color.GREEN);
+    shore.setX(-10000);
     shore.setY(BOBBER_START_Y + 100);
     root.getChildren().add(shore);
 
-    basket = new Label();
-    uiLayer.getChildren().add(basket);
+    basketLabel = new Label();
+    basketLabel.setLayoutY(25);
+    uiLayer.getChildren().add(basketLabel);
 
     root.getChildren().add(rodBobberLine);
     root.getChildren().add(bobberHookLine);
   }
 
   public void controls(){
-    Slider sliderX = new Slider(0, MAX_THROW_POWER, 0);
+    Slider sliderX = new Slider(0, maxThrowPower, 0);
     sliderX.setLayoutY(WATER_LEVEL - 20);
     sliderX.setLayoutX(60);
     sliderX.setLayoutY(BOBBER_START_Y + 80);
     root.getChildren().add(sliderX);
 
-    Slider sliderY = new Slider(0, MAX_THROW_POWER, 0);
+    Slider sliderY = new Slider(0, maxThrowPower, 0);
     sliderY.setOrientation(Orientation.VERTICAL);
     root.getChildren().add(sliderY);
 
@@ -145,6 +155,16 @@ public class GameLoop extends Application {
     sliderLength.setLayoutX(120);
     sliderLength.setOrientation(Orientation.VERTICAL);
     root.getChildren().add(sliderLength);
+
+    Button marketButton = new Button("Market");
+    marketButton.setOnAction(event -> {
+      bobber.reset();
+      hook.reset();
+      drawFishline();
+      start = false;
+      updateCamera(-1000, BOBBER_START_Y);
+    });
+    uiLayer.getChildren().add(marketButton);
 
     Button resetButton = new Button("RESET");
     resetButton.setLayoutX(RESOLUTION_X - 50);
@@ -163,7 +183,9 @@ public class GameLoop extends Application {
           reelingIn = true;
         }
         else{
-          castRod(sliderX.getValue(), sliderY.getValue(), sliderLength.getValue());
+          if(!fishBasket.isFull()) {
+            castRod(sliderX.getValue(), sliderY.getValue(), sliderLength.getValue());
+          }
         }
       }
     });
@@ -184,7 +206,12 @@ public class GameLoop extends Application {
     bobberHookLine.setEndY(hook.getPosY());
   }
 
-  public void generateFish(int n, String species, double boundT,
+  public void generateFish(){
+    generateSpecies(10, "Bass", WATER_LEVEL, 700, BOBBER_START_X + 40, 2000);
+    generateSpecies(5, "Catfish", 700, 1000, BOBBER_START_X + 40, 2000);
+  }
+
+  public void generateSpecies(int n, String species, double boundT,
                            double boundB, double boundL, double boundR){
     for(int i = 0; i < n; i++){
       double destX = ThreadLocalRandom.current().nextInt((int) boundL, (int) boundR + 1);
@@ -215,7 +242,7 @@ public class GameLoop extends Application {
   }
 
   void printBasket(){
-    basket.setText(fishBasket.toString());
+    basketLabel.setText(fishBasket.toString());
   }
 
   public static void main(String[] args){
