@@ -43,16 +43,38 @@ public class FishBasket {
     return totalFishCount;
   }
 
+  public boolean isFull(){
+    return totalFishCount >= maxSize;
+  }
+
   public void print(){
     if (basket.isEmpty()) {
       return;
     }
-    
+
     for (Map.Entry<String, Integer> entry : basket.entrySet()) {
       String fish = entry.getKey();
       Integer count = entry.getValue();
 
       System.out.println(count + "x " + fish);
     }
+  }
+
+  @Override
+  public String toString() {
+    if (basket.isEmpty()) {
+      return "The basket is empty.";
+    }
+
+    StringBuilder sb = new StringBuilder();
+
+    for (Map.Entry<String, Integer> entry : basket.entrySet()) {
+      sb.append(entry.getValue())
+              .append("x ")
+              .append(entry.getKey())
+              .append("\n");
+    }
+
+    return sb.toString().trim();
   }
 }
