@@ -1,0 +1,51 @@
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.input.MouseButton;
+import javafx.stage.Stage;
+
+public class Main extends Application {
+  Scene scene;
+  GameState gameState;
+  FishingView fishingView;
+
+  final int RESOLUTION_X = 1280;
+  final int RESOLUTION_Y = 720;
+
+  public Main(){
+    super();
+    gameState = new GameState();
+    fishingView = new FishingView(gameState, RESOLUTION_X, RESOLUTION_Y);
+    scene = new Scene(fishingView.getFishingPane(), RESOLUTION_X, RESOLUTION_Y);
+  }
+
+  // Scene
+  @Override
+  public void start(Stage stage){
+    fishingView.addToGroup();
+    mouseControls();
+
+    stage.setTitle("Mr. McHoppins' rainy day");
+    stage.setScene(scene);
+    stage.show();
+    fishingView.getTimer().start();
+  }
+
+  public void mouseControls(){
+    scene.setOnMousePressed(event -> {
+      if(event.getButton() == MouseButton.PRIMARY){ // Check for Left Click
+        fishingView.onMousePressed();
+      }
+    });
+
+    scene.setOnMouseReleased(event -> {
+      if(event.getButton() == MouseButton.PRIMARY){
+        fishingView.onMouseReleased();
+      }
+    });
+  }
+
+  public static void main(String[] args){
+    launch();
+  }
+}
+

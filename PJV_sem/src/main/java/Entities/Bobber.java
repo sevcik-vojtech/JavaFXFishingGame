@@ -1,12 +1,12 @@
+package Entities;
+
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 public class Bobber extends Movable {
-  //private double posX, posY, velocityX, velocityY;
-  //private final double startX, startY;
   private Circle sprite;
 
-  Bobber(double x, double y, double s, Color c){
+  public Bobber(double x, double y, double s, Color c){
     super(x, y);
     sprite = new Circle(x, y, s, c);
   }

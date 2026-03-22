@@ -1,7 +1,8 @@
+package Entities;
+
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
-import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static java.lang.Math.abs;
@@ -24,7 +25,7 @@ public class Fish extends Movable {
   final double BOUND_R;
   final double MOVEMENT_SPEED;
 
-  Fish(double x, double y, int i, double w, String s, double wl, double fl, double bl, double br){
+  public Fish(double x, double y, int i, double w, String s, double wl, double fl, double bl, double br){
     super(x, y);
     id = i;
     species = s;
@@ -126,7 +127,7 @@ public class Fish extends Movable {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
 
-    Fish f = (Fish) o;
+    Entities.Fish f = (Entities.Fish) o;
     return id == f.id;
   }
 

@@ -41,7 +41,7 @@
                     <options>
                         <option>--enable-native-access=javafx.graphics</option>
                     </options>
-                    <mainClass>GameLoop</mainClass>
+                    <mainClass>Main</mainClass>
                 </configuration>
             </plugin>
         </plugins>

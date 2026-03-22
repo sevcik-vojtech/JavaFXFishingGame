@@ -1,12 +1,14 @@
+package Entities;
+
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
-public class Hook extends Movable{
+public class Hook extends Movable {
   private Circle sprite;
   boolean caught;
   Fish caughtFish;
 
-  Hook(double x, double y, double s, Color c){
+  public Hook(double x, double y, double s, Color c){
     super(x, y);
     sprite = new Circle(x, y, s, c);
     caught = false;
