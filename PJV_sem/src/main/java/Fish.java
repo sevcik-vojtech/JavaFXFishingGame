@@ -121,7 +121,7 @@ public class Fish extends Movable {
     setPosY(getPosY() + getVelocityY());
   }
 
-  @Override
+  /*@Override
   public boolean equals(Object o) {
     if (this == o) return true;
     if (o == null || getClass() != o.getClass()) return false;
@@ -133,7 +133,7 @@ public class Fish extends Movable {
   @Override
   public int hashCode() {
     return Objects.hash(id);
-  }
+  }*/
 }
 
 
