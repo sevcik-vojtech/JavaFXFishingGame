@@ -1,6 +1,9 @@
-import Entities.Bobber;
-import Entities.Fish;
-import Entities.Hook;
+package fishinggame.Views;
+
+import fishinggame.Entities.Bobber;
+import fishinggame.Entities.Fish;
+import fishinggame.Entities.Hook;
+import fishinggame.GameState;
 import javafx.animation.AnimationTimer;
 import javafx.geometry.Orientation;
 import javafx.scene.Group;
@@ -31,6 +34,7 @@ public class FishingView {
   Line rodBobberLine;
   Line bobberHookLine;
   Label basketLabel;
+  Label balanceLabel;
 
   // Controls
   Slider sliderX;
@@ -59,7 +63,7 @@ public class FishingView {
   final double GRAVITY = 0.5;
   final double INITIAL_LINE_LENGTH = 40;
 
-  FishingView(GameState s, int resX, int resY){
+  public FishingView(GameState s, int resX, int resY){
     RESOLUTION_X = resX;
     RESOLUTION_Y = resY;
     state = s;
@@ -124,8 +128,12 @@ public class FishingView {
     shore.setY(BOBBER_START_Y + 100);
     worldLayer.getChildren().add(shore);
 
+    balanceLabel = new Label("Coins: " + state.getCoins());
+    balanceLabel.setLayoutY(25);
+    uiLayer.getChildren().add(balanceLabel);
+
     basketLabel = new Label();
-    basketLabel.setLayoutY(25);
+    basketLabel.setLayoutY(40);
     uiLayer.getChildren().add(basketLabel);
 
     worldLayer.getChildren().add(rodBobberLine);

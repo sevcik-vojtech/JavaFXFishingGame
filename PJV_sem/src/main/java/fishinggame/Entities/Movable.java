@@ -1,4 +1,4 @@
-package Entities;
+package fishinggame.Entities;
 
 public class Movable {
   protected double posX, posY, velocityX, velocityY;

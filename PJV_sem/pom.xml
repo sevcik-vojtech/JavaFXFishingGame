@@ -41,7 +41,7 @@
                     <options>
                         <option>--enable-native-access=javafx.graphics</option>
                     </options>
-                    <mainClass>Main</mainClass>
+                    <mainClass>fishinggame.Main</mainClass>
                 </configuration>
             </plugin>
         </plugins>

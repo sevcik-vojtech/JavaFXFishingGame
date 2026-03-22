@@ -1,3 +1,6 @@
+package fishinggame;
+
+import fishinggame.Views.FishingView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseButton;
