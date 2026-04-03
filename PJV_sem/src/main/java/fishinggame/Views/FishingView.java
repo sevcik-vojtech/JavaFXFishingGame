@@ -40,6 +40,9 @@ public class FishingView {
   Slider sliderY;
   Slider sliderLength;
 
+  // Outside behavior
+  Runnable onMarket;
+
   // States
   boolean start;
   boolean reelingIn;
@@ -62,7 +65,7 @@ public class FishingView {
   final double GRAVITY = 0.5;
   final double INITIAL_LINE_LENGTH = 40;
 
-  public FishingView(GameState s, int resX, int resY){
+  public FishingView(GameState s, int resX, int resY, Runnable onM){
     RESOLUTION_X = resX;
     RESOLUTION_Y = resY;
     state = s;
@@ -77,6 +80,7 @@ public class FishingView {
     bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH);
     start = false;
     reelingIn = false;
+    onMarket = onM;
 
     generateFish();
     updateCamera(hook.getPosX(), hook.getPosY());
@@ -156,13 +160,7 @@ public class FishingView {
     worldLayer.getChildren().add(sliderLength);
 
     Button marketButton = new Button("Market");
-    marketButton.setOnAction(event -> {
-      bobber.reset();
-      hook.reset();
-      drawFishline();
-      start = false;
-      updateCamera(-1000, BOBBER_START_Y);
-    });
+    marketButton.setOnAction(event -> onMarket.run());
     uiLayer.getChildren().add(marketButton);
 
     Button resetButton = new Button("RESET");
@@ -215,11 +213,11 @@ public class FishingView {
   }
 
   public void generateFish(){
-    generateSpecies(10, "Bass", WATER_LEVEL, 700, BOBBER_START_X + 40, 2000);
-    generateSpecies(5, "Catfish", 700, 1000, BOBBER_START_X + 40, 2000);
+    generateFishSpecies(10, "Bass", WATER_LEVEL, 700, BOBBER_START_X + 40, 2000);
+    generateFishSpecies(5, "Catfish", 700, 1000, BOBBER_START_X + 40, 2000);
   }
 
-  public void generateSpecies(int n, String species, double boundT,
+  public void generateFishSpecies(int n, String species, double boundT,
                               double boundB, double boundL, double boundR){
     for(int i = 0; i < n; i++){
       double destX = ThreadLocalRandom.current().nextInt((int) boundL, (int) boundR + 1);

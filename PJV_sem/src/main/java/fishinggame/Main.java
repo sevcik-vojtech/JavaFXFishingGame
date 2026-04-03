@@ -1,6 +1,7 @@
 package fishinggame;
 
 import fishinggame.Views.FishingView;
+import fishinggame.Views.ShopView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseButton;
@@ -10,6 +11,7 @@ public class Main extends Application {
   Scene scene;
   GameState gameState;
   FishingView fishingView;
+  ShopView shopView;
 
   final int RESOLUTION_X = 1280;
   final int RESOLUTION_Y = 720;
@@ -17,7 +19,8 @@ public class Main extends Application {
   public Main(){
     super();
     gameState = new GameState();
-    fishingView = new FishingView(gameState, RESOLUTION_X, RESOLUTION_Y);
+    fishingView = new FishingView(gameState, RESOLUTION_X, RESOLUTION_Y, this::onMarket);
+    shopView = new ShopView(RESOLUTION_X, RESOLUTION_Y);
     scene = new Scene(fishingView.getFishingPane(), RESOLUTION_X, RESOLUTION_Y);
   }
 
@@ -45,6 +48,10 @@ public class Main extends Application {
         fishingView.onMouseReleased();
       }
     });
+  }
+
+  public void onMarket(){
+    scene.setRoot(shopView.getShopPane());
   }
 
   public static void main(String[] args){
