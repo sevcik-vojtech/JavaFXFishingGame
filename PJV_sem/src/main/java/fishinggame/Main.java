@@ -20,14 +20,14 @@ public class Main extends Application {
     super();
     gameState = new GameState();
     fishingView = new FishingView(gameState, RESOLUTION_X, RESOLUTION_Y, this::onMarket);
-    shopView = new ShopView(RESOLUTION_X, RESOLUTION_Y);
+    shopView = new ShopView(gameState, RESOLUTION_X, RESOLUTION_Y, this::onLake);
     scene = new Scene(fishingView.getFishingPane(), RESOLUTION_X, RESOLUTION_Y);
   }
 
   // Scene
   @Override
   public void start(Stage stage){
-    fishingView.addToGroup();
+    //fishingView.addToGroup();
     mouseControls();
 
     stage.setTitle("Mr. McHoppins' rainy day");
@@ -52,6 +52,10 @@ public class Main extends Application {
 
   public void onMarket(){
     scene.setRoot(shopView.getShopPane());
+  }
+
+  public void onLake(){
+    scene.setRoot(fishingView.getFishingPane());
   }
 
   public static void main(String[] args){

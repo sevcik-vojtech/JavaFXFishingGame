@@ -22,8 +22,6 @@ public class FishingView {
   Group uiLayer;
   Pane fishingPane;
 
-  GameState state;
-
   // Entities
   Bobber bobber;
   Hook hook;
@@ -43,7 +41,8 @@ public class FishingView {
   // Outside behavior
   Runnable onMarket;
 
-  // States
+  // State
+  GameState state;
   boolean start;
   boolean reelingIn;
 
@@ -84,6 +83,7 @@ public class FishingView {
 
     generateFish();
     updateCamera(hook.getPosX(), hook.getPosY());
+    buildScene();
   }
 
   private final AnimationTimer timer = new AnimationTimer() {
@@ -159,7 +159,7 @@ public class FishingView {
     sliderLength.setOrientation(Orientation.VERTICAL);
     worldLayer.getChildren().add(sliderLength);
 
-    Button marketButton = new Button("Market");
+    Button marketButton = new Button("<- Market");
     marketButton.setOnAction(event -> onMarket.run());
     uiLayer.getChildren().add(marketButton);
 
@@ -175,7 +175,7 @@ public class FishingView {
     uiLayer.getChildren().add(resetButton);
   }
 
-  public void addToGroup(){
+  public void buildScene(){
     controls();
     assets();
 

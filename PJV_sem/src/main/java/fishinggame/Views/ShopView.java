@@ -1,30 +1,40 @@
 package fishinggame.Views;
 
+import fishinggame.GameState;
 import javafx.animation.AnimationTimer;
+import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 
 public class ShopView {
   Group worldLayer;
   Group uiLayer;
   Pane shopPane;
 
+  // State
+  GameState state;
+
+  // Constants
   final int RESOLUTION_X;
   final int RESOLUTION_Y;
 
-  public ShopView(int resX, int resY){
+  // Outside behavior
+  Runnable onLake;
+
+  public ShopView(GameState g, int resX, int resY,  Runnable onL){
+    state = g;
     RESOLUTION_X = resX;
     RESOLUTION_Y = resY;
 
     worldLayer = new Group();
     uiLayer = new Group();
     shopPane = new Pane();
-    shopPane.getChildren().addAll(worldLayer, uiLayer);
-    generateShopWindow();
+
+    onLake = onL;
+
+    buildScene();
   }
 
   private final AnimationTimer timer = new AnimationTimer() {
@@ -38,7 +48,18 @@ public class ShopView {
   }
 
   public void controls(){
+    Button lakeButton = new Button("Lake ->");
+    lakeButton.setLayoutX(RESOLUTION_X - 50);
+    lakeButton.setOnAction(event -> onLake.run());
+    uiLayer.getChildren().add(lakeButton);
+  }
 
+  public void buildScene(){
+    assets();
+    controls();
+
+    shopPane.getChildren().addAll(worldLayer, uiLayer);
+    generateShopWindow();
   }
 
   public Pane getShopPane(){
@@ -56,19 +77,25 @@ public class ShopView {
   }
 
   private VBox shopItem(String name, Integer price){
-    VBox itemBox = new VBox();
+    VBox itemBox = new VBox(10);
+    itemBox.setAlignment(Pos.CENTER);
+    itemBox.setStyle(
+      "-fx-background-color: #ffffff;" +  // White background
+      "-fx-border-color: #cccccc;" +      // Light gray border
+      "-fx-border-width: 2;" +            // Border thickness
+      "-fx-border-radius: 10;" +          // Rounded corners
+      "-fx-background-radius: 10;" +      // Match background to border
+      "-fx-padding: 20;"                  // Space inside the "rectangle"
+    );
+    itemBox.setPrefSize(225, 300);
+    itemBox.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
 
     Label itemName = new Label(name);
-    itemBox.getChildren().add(itemName);
-
+    itemName.setStyle("-fx-font-weight: bold; -fx-font-size: 16px;");
     Label itemPrice = new Label(price.toString());
-    itemBox.getChildren().add(itemPrice);
-
     Button purchaseButton = new Button("Purchase");
-    purchaseButton.setOnAction(event -> {
 
-    });
-    itemBox.getChildren().add(purchaseButton);
+    itemBox.getChildren().addAll(itemName, itemPrice, purchaseButton);
 
     return itemBox;
   }
