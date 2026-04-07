@@ -131,9 +131,11 @@ public class FishingView {
     shore.setY(BOBBER_START_Y + 100);
     worldLayer.getChildren().add(shore);
 
+    /*
     balanceLabel = new Label("Coins: " + state.getCoins());
     balanceLabel.setLayoutY(25);
     uiLayer.getChildren().add(balanceLabel);
+     */
 
     basketLabel = new Label();
     basketLabel.setLayoutY(40);
@@ -154,7 +156,7 @@ public class FishingView {
     sliderY.setOrientation(Orientation.VERTICAL);
     worldLayer.getChildren().add(sliderY);
 
-    sliderLength = new Slider(0, maxLineLength, 0);
+    sliderLength = new Slider(0, 1, 0);
     sliderLength.setLayoutX(120);
     sliderLength.setOrientation(Orientation.VERTICAL);
     worldLayer.getChildren().add(sliderLength);
@@ -192,7 +194,7 @@ public class FishingView {
     }
     else{
       if(!state.getFishBasket().isFull()) {
-        castRod(sliderX.getValue(), sliderY.getValue(), sliderLength.getValue());
+        castRod(sliderX.getValue(), sliderY.getValue(), state.getLineLength() * sliderLength.getValue());
       }
     }
   }

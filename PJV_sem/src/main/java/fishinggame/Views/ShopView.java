@@ -23,6 +23,8 @@ public class ShopView {
   // Outside behavior
   Runnable onLake;
 
+  Label balanceLabel;
+
   public ShopView(GameState g, int resX, int resY,  Runnable onL){
     state = g;
     RESOLUTION_X = resX;
@@ -52,6 +54,11 @@ public class ShopView {
     lakeButton.setLayoutX(RESOLUTION_X - 50);
     lakeButton.setOnAction(event -> onLake.run());
     uiLayer.getChildren().add(lakeButton);
+
+    balanceLabel = new Label("Coins: " + state.getCoins());
+    balanceLabel.setLayoutY(25);
+    balanceLabel.setLayoutX(RESOLUTION_X - 50);
+    uiLayer.getChildren().add(balanceLabel);
   }
 
   public void buildScene(){
@@ -68,15 +75,45 @@ public class ShopView {
 
   private void generateShopWindow(){
     HBox items = new HBox();
-    items.getChildren().add(shopItem("Blue bobber", 300));
-    items.getChildren().add(shopItem("Red bobber", 450));
-    items.getChildren().add(shopItem("Yellow bobber", 600));
-    items.getChildren().add(shopItem("Purple bobber", 900));
-
+    // TODO link balanceLabel to the actual value of coins
+    items.getChildren().add(
+      shopItem(
+        "Line",
+        "Adds 50cm of line to catch deeper-living fish",
+        300,
+        () -> {
+          if(state.getCoins() >= 300){
+            state.setLineLength(state.getLineLength() + 50);
+            state.setCoins(state.getCoins() - 300);
+            balanceLabel.setText("Coins: " + state.getCoins());
+          }
+        })
+    );
+    items.getChildren().add(
+      shopItem(
+        "Red bobber",
+        "",
+        450,
+        () -> {})
+    );
+    items.getChildren().add(
+      shopItem(
+        "Yellow bobber",
+        "",
+        600,
+        () -> {})
+    );
+    items.getChildren().add(
+      shopItem(
+        "Purple bobber",
+        "",
+        900,
+        () -> {})
+    );
     uiLayer.getChildren().add(items);
   }
 
-  private VBox shopItem(String name, Integer price){
+  private VBox shopItem(String name, String desc, Integer price, Runnable onPurchase){
     VBox itemBox = new VBox(10);
     itemBox.setAlignment(Pos.CENTER);
     itemBox.setStyle(
@@ -92,10 +129,12 @@ public class ShopView {
 
     Label itemName = new Label(name);
     itemName.setStyle("-fx-font-weight: bold; -fx-font-size: 16px;");
+    Label itemDesc = new Label(desc);
     Label itemPrice = new Label(price.toString());
     Button purchaseButton = new Button("Purchase");
+    purchaseButton.setOnAction(event -> onPurchase.run());
 
-    itemBox.getChildren().addAll(itemName, itemPrice, purchaseButton);
+    itemBox.getChildren().addAll(itemName, itemDesc, itemPrice, purchaseButton);
 
     return itemBox;
   }
