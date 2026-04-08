@@ -17,6 +17,7 @@ public class GameState {
     coins = 10000;
     lineLength = 200;
     screenState = SCREEN.FISHING;
+    pricelist = new PriceList();
   }
 
   public void clearBasket(){
@@ -28,6 +29,7 @@ public class GameState {
   }
 
   public void setCoins(int val){ this.coins = val; }
+  public void addCoins(int val){ this.coins += val; }
   public void setLineLength(double val){ this.lineLength = val; }
   public void setScreenState(SCREEN s){ this.screenState = s; }
 

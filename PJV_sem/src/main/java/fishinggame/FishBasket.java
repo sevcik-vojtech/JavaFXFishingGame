@@ -44,7 +44,8 @@ public class FishBasket {
   public int getTotalCount(){
     return totalFishCount;
   }
-
+  public Map<String, Integer> getBasket(){ return basket; }
+  public void clearBasket(){ basket = new HashMap<>(); }
   public boolean isFull(){
     return totalFishCount >= maxSize;
   }

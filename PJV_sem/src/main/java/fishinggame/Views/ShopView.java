@@ -2,11 +2,14 @@ package fishinggame.Views;
 
 import fishinggame.GameState;
 import javafx.animation.AnimationTimer;
+import javafx.event.ActionEvent;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
+
+import java.util.Map;
 
 public class ShopView {
   Group worldLayer;
@@ -73,8 +76,20 @@ public class ShopView {
     return shopPane;
   }
 
+  public void sellAllFish(){
+    for(Map.Entry<String, Integer> entry : state.getFishBasket().getBasket().entrySet()){
+      state.addCoins(state.getPrice(entry.getKey()) * entry.getValue());
+    }
+    state.getFishBasket().clearBasket();
+    balanceLabel.setText("Coins: " + state.getCoins());
+  }
+
   private void generateShopWindow(){
     HBox items = new HBox();
+    Button sellAllFishButton = new Button("Sell all fish");
+    sellAllFishButton.setPrefSize(225, 300);
+    sellAllFishButton.setOnAction(e -> sellAllFish());
+    items.getChildren().add(sellAllFishButton);
     // TODO link balanceLabel to the actual value of coins
     items.getChildren().add(
       shopItem(
