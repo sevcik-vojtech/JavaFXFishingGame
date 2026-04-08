@@ -5,6 +5,7 @@ public class GameState {
   private int coins;
   private double lineLength;
   private SCREEN screenState;
+  private PriceList pricelist;
 
   public enum SCREEN{
     FISHING,
@@ -16,6 +17,14 @@ public class GameState {
     coins = 10000;
     lineLength = 200;
     screenState = SCREEN.FISHING;
+  }
+
+  public void clearBasket(){
+    fishBasket = new FishBasket();
+  }
+
+  public int getPrice(String item){
+    return pricelist.getPrice(item);
   }
 
   public void setCoins(int val){ this.coins = val; }

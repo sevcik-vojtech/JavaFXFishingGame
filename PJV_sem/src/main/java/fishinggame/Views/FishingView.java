@@ -63,6 +63,7 @@ public class FishingView {
   final double BOBBER_SIZE = 10;
   final double GRAVITY = 0.5;
   final double INITIAL_LINE_LENGTH = 40;
+  final double SLIDER_LENGTH = 100;
 
   public FishingView(GameState s, int resX, int resY, Runnable onM){
     RESOLUTION_X = resX;
@@ -147,18 +148,27 @@ public class FishingView {
 
   public void controls(){
     sliderX = new Slider(0, maxThrowPower, 0);
-    sliderX.setLayoutY(WATER_LEVEL - 20);
-    sliderX.setLayoutX(60);
+    sliderX.setLayoutX(BOBBER_START_X);
     sliderX.setLayoutY(BOBBER_START_Y + 80);
+    sliderX.setPrefWidth(SLIDER_LENGTH);
+    sliderX.setMaxWidth(SLIDER_LENGTH);
     worldLayer.getChildren().add(sliderX);
 
     sliderY = new Slider(0, maxThrowPower, 0);
     sliderY.setOrientation(Orientation.VERTICAL);
+    sliderY.setLayoutY(BOBBER_START_Y - SLIDER_LENGTH);
+    sliderY.setLayoutX(BOBBER_START_X - 40);
+    sliderY.setPrefHeight(SLIDER_LENGTH);
+    sliderY.setMaxHeight(SLIDER_LENGTH);
     worldLayer.getChildren().add(sliderY);
 
     sliderLength = new Slider(0, 1, 0);
-    sliderLength.setLayoutX(120);
+    sliderLength.setLayoutX(BOBBER_START_X + 20);
+    sliderLength.setLayoutY(BOBBER_START_Y);
     sliderLength.setOrientation(Orientation.VERTICAL);
+    sliderLength.setPrefHeight(INITIAL_LINE_LENGTH);
+    sliderLength.setMaxHeight(INITIAL_LINE_LENGTH);
+    sliderLength.setScaleY(-1);
     worldLayer.getChildren().add(sliderLength);
 
     Button marketButton = new Button("<- Market");
