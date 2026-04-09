@@ -121,20 +121,6 @@ public class Fish extends Movable {
     setPosX(getPosX() + getVelocityX());
     setPosY(getPosY() + getVelocityY());
   }
-
-  /*@Override
-  public boolean equals(Object o) {
-    if (this == o) return true;
-    if (o == null || getClass() != o.getClass()) return false;
-
-    Entities.Fish f = (Entities.Fish) o;
-    return id == f.id;
-  }
-
-  @Override
-  public int hashCode() {
-    return Objects.hash(id);
-  }*/
 }
 
 

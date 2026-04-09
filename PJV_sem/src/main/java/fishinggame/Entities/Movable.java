@@ -28,9 +28,9 @@ public class Movable {
   }
 
   public void reset(){
-    setPosX(startX);
-    setPosY(startY);
     setVelocityX(0);
     setVelocityY(0);
+    setPosX(startX);
+    setPosY(startY);
   }
 }
