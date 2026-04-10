@@ -65,6 +65,8 @@ public class FishingView {
   final double INITIAL_LINE_LENGTH = 40;
   final double SLIDER_LENGTH = 100;
 
+  private long lastTime = System.nanoTime();
+
   public FishingView(GameState s, int resX, int resY, Runnable onM){
     RESOLUTION_X = resX;
     RESOLUTION_Y = resY;
@@ -87,19 +89,34 @@ public class FishingView {
     buildScene();
   }
 
+  public double calculateDeltaTime() {
+    long currentTime = System.nanoTime();
+
+    // Calculate difference in nanoseconds
+    long elapsedNanos = currentTime - lastTime;
+
+    // Update lastTime for the next frame
+    lastTime = currentTime;
+
+    // Convert to seconds (1 billion nanoseconds = 1 second)
+    // We return a double so we can handle tiny fractions of time
+    return elapsedNanos / 1_000_000_000.0;
+  }
+
   private final AnimationTimer timer = new AnimationTimer() {
     @Override
     public void handle(long now) {
+    double deltaTime = calculateDeltaTime();
      for(Fish f : fish){
-       f.move(hook);
+       f.move(hook, deltaTime);
      }
 
      if(!start)
        return;
 
      // changes start based on reelingIn
-     start = bobber.move(GRAVITY, reelInSpeed, WATER_LEVEL, reelingIn, start);
-     hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY());
+     start = bobber.move(GRAVITY, reelInSpeed, WATER_LEVEL, reelingIn, start, deltaTime);
+     hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY(), deltaTime);
      updateCamera(hook.getPosX(), hook.getPosY());
 
      // Catch reeled in fish

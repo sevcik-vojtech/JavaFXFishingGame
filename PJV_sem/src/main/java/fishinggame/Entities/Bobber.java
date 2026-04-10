@@ -36,13 +36,13 @@ public class Bobber extends Movable {
     return sprite;
   }
 
-  public boolean move(double grav, int reelSpeed, double waterLevel, boolean reelingIn, boolean start){
+  public boolean move(double grav, int reelSpeed, double waterLevel, boolean reelingIn, boolean start, double dTime){
     // Gravity
     setVelocityY(getVelocityY() + grav);
 
     // Reeling in
     if(reelingIn) {
-      setVelocityX(getVelocityX() - reelSpeed);
+      setVelocityX(getVelocityX() * dTime * 100 - reelSpeed);
       if(getPosX() <= 240){
         reset();
         start = false;
@@ -50,8 +50,8 @@ public class Bobber extends Movable {
     }
 
     // Move right/left
-    setPosX(getPosX() + getVelocityX());
-    setPosY(getPosY() + getVelocityY());
+    setPosX(getPosX() + getVelocityX() * dTime * 100);
+    setPosY(getPosY() + getVelocityY() * dTime * 100);
 
     // Water
     if (getPosY() > waterLevel) {

@@ -38,7 +38,7 @@ public class Fish extends Movable {
     BOUND_B = fl;
     BOUND_L = bl;
     BOUND_R = br;
-    MOVEMENT_SPEED = 1;
+    MOVEMENT_SPEED = 100;
   }
 
   @Override
@@ -64,7 +64,7 @@ public class Fish extends Movable {
   public Circle getSprite(){ return sprite; }
   public int getId(){ return id; }
 
-  public void move(Hook hook){
+  public void move(Hook hook, double dTime){
     if(caught){
       setPosX(hook.getPosX());
       setPosY(hook.getPosY());
@@ -118,8 +118,8 @@ public class Fish extends Movable {
     setVelocityY((diffY / distance) * MOVEMENT_SPEED * (speedModY / 10));
 
     // move based on velocity
-    setPosX(getPosX() + getVelocityX());
-    setPosY(getPosY() + getVelocityY());
+    setPosX(getPosX() + getVelocityX() * dTime);
+    setPosY(getPosY() + getVelocityY() * dTime);
   }
 }
 
