@@ -68,6 +68,7 @@ public class Fish extends Movable {
     if(caught){
       setPosX(hook.getPosX());
       setPosY(hook.getPosY());
+      return;
     }
 
     // get hooked

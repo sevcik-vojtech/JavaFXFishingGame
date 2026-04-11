@@ -13,8 +13,8 @@ public class Main extends Application {
   FishingView fishingView;
   ShopView shopView;
 
-  final int RESOLUTION_X = 1280;
-  final int RESOLUTION_Y = 720;
+  final int RESOLUTION_X = 400;
+  final int RESOLUTION_Y = 240;
 
   public Main(){
     super();

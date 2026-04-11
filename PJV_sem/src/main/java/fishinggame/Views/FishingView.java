@@ -111,17 +111,20 @@ public class FishingView {
        f.move(hook, deltaTime);
      }
 
-     if(!start)
-       return;
-
      // changes start based on reelingIn
-     start = bobber.move(GRAVITY, reelInSpeed, WATER_LEVEL, reelingIn, start, deltaTime);
-     hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY(), deltaTime);
-     updateCamera(hook.getPosX(), hook.getPosY());
+      if(start){
+        start = bobber.move(GRAVITY, reelInSpeed, WATER_LEVEL, reelingIn, start, deltaTime);
+        hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY(), deltaTime);
+        updateCamera(hook.getPosX(), hook.getPosY());
+      }
+      System.out.println("Start: " + start);
+      System.out.println("Caught: " + hook.getCaught());
 
      // Catch reeled in fish
-     if(bobber.getPosX() == BOBBER_START_X && bobber.getPosY() == BOBBER_START_Y && hook.getCaught()){
+     if(!start && hook.getCaught()){
+       System.out.println("Fish caught!");
        hook.setCaught(false);
+       hook.setCaughtFish(null);
        state.getFishBasket().add(hook.getCaughtFish().getSpecies());
        fish.remove(hook.getCaughtFish());
        worldLayer.getChildren().remove(hook.getCaughtFish().getSprite());
@@ -148,12 +151,6 @@ public class FishingView {
     shore.setX(-10000);
     shore.setY(BOBBER_START_Y + 100);
     worldLayer.getChildren().add(shore);
-
-    /*
-    balanceLabel = new Label("Coins: " + state.getCoins());
-    balanceLabel.setLayoutY(25);
-    uiLayer.getChildren().add(balanceLabel);
-     */
 
     basketLabel = new Label();
     basketLabel.setLayoutY(40);

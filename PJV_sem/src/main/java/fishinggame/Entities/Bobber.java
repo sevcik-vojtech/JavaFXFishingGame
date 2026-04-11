@@ -41,21 +41,22 @@ public class Bobber extends Movable {
     setVelocityY(getVelocityY() + grav);
 
     // Reeling in
-    if(reelingIn) {
-      setVelocityX(getVelocityX() * dTime * 100 - reelSpeed);
+    if(reelingIn){
+      setVelocityX(getVelocityX() - reelSpeed);
       if(getPosX() <= 240){
         reset();
         start = false;
       }
     }
 
-    // Move right/left
+    // Apply movement
     setPosX(getPosX() + getVelocityX() * dTime * 100);
     setPosY(getPosY() + getVelocityY() * dTime * 100);
 
     // Water
-    if (getPosY() > waterLevel) {
+    if(getPosY() > waterLevel) {
       setPosY(waterLevel);
+      setVelocityY(0);
       setVelocityX(0);
     }
 
