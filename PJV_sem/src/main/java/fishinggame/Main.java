@@ -13,8 +13,8 @@ public class Main extends Application {
   FishingView fishingView;
   ShopView shopView;
 
-  final int RESOLUTION_X = 400;
-  final int RESOLUTION_Y = 240;
+  final int RESOLUTION_X = 1200;
+  final int RESOLUTION_Y = 720;
 
   public Main(){
     super();
@@ -27,7 +27,6 @@ public class Main extends Application {
   // Scene
   @Override
   public void start(Stage stage){
-    //fishingView.addToGroup();
     mouseControls();
 
     stage.setTitle("Mr. McHoppins' rainy day");

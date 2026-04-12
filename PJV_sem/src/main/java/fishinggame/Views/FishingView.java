@@ -117,12 +117,11 @@ public class FishingView {
         hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY(), deltaTime);
         updateCamera(hook.getPosX(), hook.getPosY());
       }
-      System.out.println("Start: " + start);
-      System.out.println("Caught: " + hook.getCaught());
+      //System.out.println("Start: " + start);
+      //System.out.println("Caught: " + hook.getCaught());
 
      // Catch reeled in fish
      if(!start && hook.getCaught()){
-       System.out.println("Fish caught!");
        hook.setCaught(false);
        hook.setCaughtFish(null);
        state.getFishBasket().add(hook.getCaughtFish().getSpecies());

@@ -45,47 +45,26 @@ public class Hook extends Movable {
 
   // TODO REDO
   public void move(double grav, double waterLevel, double lineLength, double bobberX, double bobberY, double dTime){
-    // Slowed movement underwater
-    grav *= 0.3;
-    if(getPosY() > waterLevel){
+    setVelocityY(getVelocityY() + grav);
 
-      //setVelocityX(0);
-      //setVelocityY(1);
-    }
-
-    // Gravity
-    setVelocityY(getVelocityY() * dTime * 100 + grav);
-
-    // Reeling in
-    if(bobberX != getPosX()) {
-      setVelocityX((getPosX() - bobberX) * -0.1);
-      if(bobberX <= 240){
-        reset();
-      }
-    }
-
-    if(bobberY + lineLength != getPosY()) {
-      setVelocityY((getPosY() - bobberY - lineLength) * -0.1);
-    }
-
-    // Move right/left, up/down
     setPosX(getPosX() + getVelocityX() * dTime * 100);
     setPosY(getPosY() + getVelocityY() * dTime * 100);
 
-    // Line length
-    if (getPosY() > waterLevel + lineLength) {
-      setPosY(waterLevel + lineLength);
+    double dx = getPosX() - bobberX;
+    double dy = getPosY() - bobberY;
+    double currentDist = Math.sqrt(dx * dx + dy * dy);
+
+    if(currentDist > lineLength) {
+      double ratio = lineLength / currentDist;
+      setPosX(bobberX + dx * ratio);
+      setPosY(bobberY + dy * ratio);
+
       setVelocityX(0);
+      setVelocityY(0);
     }
-  }
 
-
-  @Override
-  public void reset(){
-    setPosX(startX);
-    setPosY(startY);
-    setVelocityX(0);
-    setVelocityY(0);
-    caught = false;
+    if(bobberX <= 240){
+      reset();
+    }
   }
 }
