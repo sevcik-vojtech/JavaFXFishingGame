@@ -7,6 +7,7 @@ public class Hook extends Movable {
   private Circle sprite;
   boolean caught;
   Fish caughtFish;
+  boolean firstTug = false;
 
   public Hook(double x, double y, double s, Color c){
     super(x, y);
@@ -53,6 +54,8 @@ public class Hook extends Movable {
 
     // Line
     if (currentDist > lineLength) {
+      firstTug = true;
+
       // Set hook to be at the end of the line
       double ratio = lineLength / currentDist;
       setPosX(bobberX + dx * ratio);
@@ -76,12 +79,15 @@ public class Hook extends Movable {
       setVelocityY(getVelocityY() * 0.7);
     }
 
-    // Apply velocity
-    setPosX(getPosX() + getVelocityX() * dTime * 100);
-    setPosY(getPosY() + getVelocityY() * dTime * 100);
+    if(firstTug){
+      // Apply velocity
+      setPosX(getPosX() + getVelocityX() * dTime * 100);
+      setPosY(getPosY() + getVelocityY() * dTime * 100);
+    }
 
     if(bobberX <= 240){
       reset();
+      firstTug = false;
     }
   }
 }

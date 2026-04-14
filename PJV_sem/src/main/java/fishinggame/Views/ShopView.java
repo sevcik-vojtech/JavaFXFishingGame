@@ -54,17 +54,19 @@ public class ShopView {
 
   public void controls(){
     Button lakeButton = new Button("Lake ->");
-    lakeButton.setLayoutX(RESOLUTION_X - 50);
+    lakeButton.setLayoutX(RESOLUTION_X - 70);
     lakeButton.setOnAction(event -> onLake.run());
     uiLayer.getChildren().add(lakeButton);
 
     balanceLabel = new Label("Coins: " + state.getCoins());
     balanceLabel.setLayoutY(25);
-    balanceLabel.setLayoutX(RESOLUTION_X - 50);
+    balanceLabel.setLayoutX(RESOLUTION_X - 70);
     uiLayer.getChildren().add(balanceLabel);
   }
 
   public void buildScene(){
+    worldLayer.getChildren().clear();
+    uiLayer.getChildren().clear();
     assets();
     controls();
 

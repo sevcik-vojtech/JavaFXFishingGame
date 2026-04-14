@@ -194,6 +194,8 @@ public class FishingView {
   }
 
   public void buildScene(){
+    worldLayer.getChildren().clear();
+    uiLayer.getChildren().clear();
     controls();
     assets();
 

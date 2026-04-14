@@ -75,7 +75,6 @@ public class Fish extends Movable {
     if(abs(getPosX() - hook.getPosX()) < HOOK_TOLERANCE &&
        abs(getPosY() - hook.getPosY()) < HOOK_TOLERANCE &&
        !hook.getCaught()){
-      System.out.println("Fish caught!");
       caught = true;
       hook.setCaught(true);
       hook.setCaughtFish(this);

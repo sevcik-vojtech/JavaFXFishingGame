@@ -50,10 +50,12 @@ public class Main extends Application {
   }
 
   public void onMarket(){
+    shopView.buildScene();
     scene.setRoot(shopView.getShopPane());
   }
 
   public void onLake(){
+    fishingView.buildScene(); // Rebuild the whole scene
     scene.setRoot(fishingView.getFishingPane());
   }
 
