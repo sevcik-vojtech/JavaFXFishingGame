@@ -10,7 +10,9 @@ import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
@@ -144,10 +146,6 @@ public class FishingView {
     shore.setY(BOBBER_START_Y + 100);
     worldLayer.getChildren().add(shore);
 
-    basketLabel = new Label();
-    basketLabel.setLayoutY(40);
-    uiLayer.getChildren().add(basketLabel);
-
     worldLayer.getChildren().add(rodBobberLine);
     worldLayer.getChildren().add(bobberHookLine);
   }
@@ -177,9 +175,15 @@ public class FishingView {
     sliderLength.setScaleY(-1);
     worldLayer.getChildren().add(sliderLength);
 
+    VBox topLeftBox = new VBox();
+    uiLayer.getChildren().add(topLeftBox);
+
     Button marketButton = new Button("<- Market");
     marketButton.setOnAction(event -> onMarket.run());
-    uiLayer.getChildren().add(marketButton);
+    topLeftBox.getChildren().add(marketButton);
+
+    basketLabel = new Label();
+    topLeftBox.getChildren().add(basketLabel);
 
     Button resetButton = new Button("RESET");
     resetButton.setLayoutX(RESOLUTION_X - 50);
@@ -198,6 +202,7 @@ public class FishingView {
     uiLayer.getChildren().clear();
     controls();
     assets();
+    printBasket();
 
     worldLayer.getChildren().add(bobber.getSprite());
     worldLayer.getChildren().add(hook.getSprite());
@@ -211,7 +216,7 @@ public class FishingView {
       reelingIn = true;
     }
     else{
-      if(!state.getFishBasket().isFull()) {
+      if(!state.getFishBasket().isFull() && sliderX.getValue() != 0) {
         castRod(sliderX.getValue() * state.getCastPower(),
                 sliderY.getValue() * state.getCastPower(),
                 sliderLength.getValue() * state.getLineLength());

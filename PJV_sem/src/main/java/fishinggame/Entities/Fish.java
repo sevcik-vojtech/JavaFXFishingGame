@@ -1,5 +1,7 @@
 package fishinggame.Entities;
 
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
@@ -10,12 +12,13 @@ import static java.lang.Math.abs;
 public class Fish extends Movable {
   String species;
   double weight;
-  Circle sprite;
+  ImageView sprite;
   boolean caught;
   double destX, destY;
   private boolean isResting = false;
   private long waitEndTime = 0;
   int id;
+  boolean facingLeft = true;
 
   final double HOOK_TOLERANCE = 1;
   final double SEARCH_RADIUS = 30;
@@ -30,7 +33,8 @@ public class Fish extends Movable {
     id = i;
     species = s;
     weight = w;
-    sprite = new Circle(x, y, 5, Color.BLUE);
+    Image fishImage = new Image("bass.png");
+    this.sprite = new ImageView(fishImage);
     caught = false;
     destX = x;
     destY = y;
@@ -44,25 +48,30 @@ public class Fish extends Movable {
   @Override
   public void setPosX(double posX) {
     this.posX = posX;
-    sprite.setCenterX(posX);
+    sprite.setX(posX);
   }
   @Override
   public void setPosY(double posY) {
     this.posY = posY;
-    sprite.setCenterY(posY);
+    sprite.setY(posY);
   }
 
-  public void setSprite(Circle sprite) { this.sprite = sprite; }
-  public void setSpriteColor(Color c) { this.sprite.setFill(c); }
-  public void setSpriteRadius(double s) { this.sprite.setRadius(s); }
+  public void setSprite(ImageView sprite) { this.sprite = sprite; }
   public void setSpecies(String s) { this.species = s; }
   public void setWeight(double w) { this.weight = w; }
   public void setId(int i) { this.id = i; }
 
   public String getSpecies(){ return species; }
   public double getWeight(){ return weight; }
-  public Circle getSprite(){ return sprite; }
+  public ImageView getSprite(){ return sprite; }
   public int getId(){ return id; }
+
+  private void faceTheRightWay(){
+    if((destX < this.posX && !facingLeft) || (destX > this.posX && facingLeft)){
+      sprite.setScaleX(-1);
+      facingLeft = !facingLeft;
+    }
+  }
 
   public void move(Hook hook, double dTime){
     if(caught){
@@ -87,6 +96,7 @@ public class Fish extends Movable {
        !hook.getCaught()){
       destX = hook.getPosX();
       destY = hook.getPosY();
+      faceTheRightWay();
     }
     else if(isResting){
       if(System.currentTimeMillis() < waitEndTime){ // Still waiting
@@ -96,10 +106,11 @@ public class Fish extends Movable {
         isResting = false;
         destX = ThreadLocalRandom.current().nextInt((int) BOUND_L, (int) BOUND_R + 1);
         destY = ThreadLocalRandom.current().nextInt((int) BOUND_T, (int) BOUND_B + 1);
+        faceTheRightWay();
       }
     }
     else if(abs(getPosX() - destX) < HOOK_TOLERANCE && // AI
-            abs(getPosY() - destY) < HOOK_TOLERANCE){  // in dest => randomly choose new dest
+            abs(getPosY() - destY) < HOOK_TOLERANCE){  // in dest => rest
       isResting = true;
       int waitDuration = ThreadLocalRandom.current().nextInt(0, 3000 + 1); // Waits 0 - 3 s
       waitEndTime = System.currentTimeMillis() + waitDuration;

@@ -45,7 +45,10 @@ public class FishBasket {
     return totalFishCount;
   }
   public Map<String, Integer> getBasket(){ return basket; }
-  public void clearBasket(){ basket = new HashMap<>(); }
+  public void clearBasket(){
+    basket = new HashMap<>();
+    totalFishCount = 0;
+  }
   public boolean isFull(){
     return totalFishCount >= maxSize;
   }
@@ -65,12 +68,8 @@ public class FishBasket {
 
   @Override
   public String toString() {
-    if (basket.isEmpty()) {
-      return "The basket is empty.";
-    }
-
     StringBuilder sb = new StringBuilder();
-
+    sb.append(totalFishCount).append("/").append(maxSize).append("\n");
     for (Map.Entry<String, Integer> entry : basket.entrySet()) {
       sb.append(entry.getValue())
               .append("x ")

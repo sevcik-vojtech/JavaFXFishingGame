@@ -15,7 +15,7 @@ public class GameState {
 
   GameState(){
     fishBasket = new FishBasket();
-    coins = 10000;
+    coins = 0;
     lineLength = 200;
     castPower = 20;
     screenState = SCREEN.FISHING;
