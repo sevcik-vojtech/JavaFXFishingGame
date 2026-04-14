@@ -113,8 +113,8 @@ public class FishingView {
 
      // changes start based on reelingIn
       if(start){
-        start = bobber.move(GRAVITY, reelInSpeed, WATER_LEVEL, reelingIn, start, deltaTime);
-        hook.move(GRAVITY, WATER_LEVEL, lineLength, bobber.getPosX(), bobber.getPosY(), deltaTime);
+        start = bobber.move(GRAVITY, reelInSpeed, WATER_LEVEL, reelingIn, deltaTime);
+        hook.move(GRAVITY, lineLength, bobber.getPosX(), bobber.getPosY(), deltaTime);
         updateCamera(hook.getPosX(), hook.getPosY());
       }
       //System.out.println("Start: " + start);

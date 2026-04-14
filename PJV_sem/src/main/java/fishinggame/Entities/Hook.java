@@ -43,25 +43,42 @@ public class Hook extends Movable {
   public boolean getCaught(){ return this.caught; }
   public Fish getCaughtFish(){ return caughtFish; }
 
-  // TODO REDO
-  public void move(double grav, double waterLevel, double lineLength, double bobberX, double bobberY, double dTime){
+  public void move(double grav, double lineLength, double bobberX, double bobberY, double dTime){
+    grav *= 5; // Hook needs to be more responsive
     setVelocityY(getVelocityY() + grav);
-
-    setPosX(getPosX() + getVelocityX() * dTime * 100);
-    setPosY(getPosY() + getVelocityY() * dTime * 100);
 
     double dx = getPosX() - bobberX;
     double dy = getPosY() - bobberY;
     double currentDist = Math.sqrt(dx * dx + dy * dy);
 
-    if(currentDist > lineLength) {
+    // Line
+    if (currentDist > lineLength) {
+      // Set hook to be at the end of the line
       double ratio = lineLength / currentDist;
       setPosX(bobberX + dx * ratio);
       setPosY(bobberY + dy * ratio);
 
-      setVelocityX(0);
-      setVelocityY(0);
+      // Normalize vector
+      double nx = dx / currentDist;
+      double ny = dy / currentDist;
+
+      // Velocity in the direction of the line
+      double velLine = getVelocityX() * nx + getVelocityY() * ny;
+
+      // Remove velocity component moving away from bobber
+      if(velLine > 0){
+        setVelocityX(getVelocityX() - velLine * nx);
+        setVelocityY(getVelocityY() - velLine * ny);
+      }
+
+      // Damping
+      setVelocityX(getVelocityX() * 0.7);
+      setVelocityY(getVelocityY() * 0.7);
     }
+
+    // Apply velocity
+    setPosX(getPosX() + getVelocityX() * dTime * 100);
+    setPosY(getPosY() + getVelocityY() * dTime * 100);
 
     if(bobberX <= 240){
       reset();
