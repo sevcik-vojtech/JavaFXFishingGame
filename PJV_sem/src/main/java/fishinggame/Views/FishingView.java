@@ -153,14 +153,14 @@ public class FishingView {
   }
 
   public void controls(){
-    sliderX = new Slider(0, maxThrowPower, 0);
+    sliderX = new Slider(0, 1, 0);
     sliderX.setLayoutX(BOBBER_START_X);
     sliderX.setLayoutY(BOBBER_START_Y + 80);
     sliderX.setPrefWidth(SLIDER_LENGTH);
     sliderX.setMaxWidth(SLIDER_LENGTH);
     worldLayer.getChildren().add(sliderX);
 
-    sliderY = new Slider(0, maxThrowPower, 0);
+    sliderY = new Slider(0, 1, 0);
     sliderY.setOrientation(Orientation.VERTICAL);
     sliderY.setLayoutY(BOBBER_START_Y - SLIDER_LENGTH);
     sliderY.setLayoutX(BOBBER_START_X - 40);
@@ -212,7 +212,9 @@ public class FishingView {
     }
     else{
       if(!state.getFishBasket().isFull()) {
-        castRod(sliderX.getValue(), sliderY.getValue(), state.getLineLength() * sliderLength.getValue());
+        castRod(sliderX.getValue() * state.getCastPower(),
+                sliderY.getValue() * state.getCastPower(),
+                sliderLength.getValue() * state.getLineLength());
       }
     }
   }

@@ -39,13 +39,13 @@ public class ShopView {
 
     onLake = onL;
 
+    shopPane.getChildren().addAll(worldLayer, uiLayer);
     buildScene();
   }
 
   private final AnimationTimer timer = new AnimationTimer() {
     @Override
-    public void handle(long now) {
-    }
+    public void handle(long now) {}
   };
 
   public void assets(){
@@ -70,7 +70,6 @@ public class ShopView {
     assets();
     controls();
 
-    shopPane.getChildren().addAll(worldLayer, uiLayer);
     generateShopWindow();
   }
 
@@ -108,22 +107,28 @@ public class ShopView {
     );
     items.getChildren().add(
       shopItem(
-        "Red bobber",
-        "",
+        "Rod upgrade",
+        "Upgrades your rod to cast further",
         450,
-        () -> {})
+        () -> {
+          if(state.getCoins() >= 450){
+            state.setCastPower(state.getCastPower() + 2);
+            state.setCoins(state.getCoins() - 450);
+            balanceLabel.setText("Coins: " + state.getCoins());
+          }
+        })
     );
     items.getChildren().add(
       shopItem(
         "Yellow bobber",
-        "",
+        "DUMMY",
         600,
         () -> {})
     );
     items.getChildren().add(
       shopItem(
         "Purple bobber",
-        "",
+        "DUMMY",
         900,
         () -> {})
     );
