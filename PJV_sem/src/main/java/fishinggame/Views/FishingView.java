@@ -91,15 +91,10 @@ public class FishingView {
 
   public double calculateDeltaTime() {
     long currentTime = System.nanoTime();
-
-    // Calculate difference in nanoseconds
     long elapsedNanos = currentTime - lastTime;
-
-    // Update lastTime for the next frame
     lastTime = currentTime;
 
-    // Convert to seconds (1 billion nanoseconds = 1 second)
-    // We return a double so we can handle tiny fractions of time
+    // To seconds
     return elapsedNanos / 1_000_000_000.0;
   }
 
@@ -117,16 +112,14 @@ public class FishingView {
         hook.move(GRAVITY, lineLength, bobber.getPosX(), bobber.getPosY(), deltaTime);
         updateCamera(hook.getPosX(), hook.getPosY());
       }
-      //System.out.println("Start: " + start);
-      //System.out.println("Caught: " + hook.getCaught());
 
      // Catch reeled in fish
      if(!start && hook.getCaught()){
        hook.setCaught(false);
-       hook.setCaughtFish(null);
        state.getFishBasket().add(hook.getCaughtFish().getSpecies());
        fish.remove(hook.getCaughtFish());
        worldLayer.getChildren().remove(hook.getCaughtFish().getSprite());
+       hook.setCaughtFish(null);
        printBasket();
      }
 
