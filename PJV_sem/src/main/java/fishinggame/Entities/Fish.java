@@ -2,8 +2,6 @@ package fishinggame.Entities;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -12,6 +10,7 @@ import static java.lang.Math.abs;
 public class Fish extends Movable {
   String species;
   double weight;
+  double cost;
   ImageView sprite;
   boolean caught;
   double destX, destY;
@@ -28,12 +27,13 @@ public class Fish extends Movable {
   final double BOUND_R;
   final double MOVEMENT_SPEED;
 
-  public Fish(double x, double y, int i, double w, String s, double wl, double fl, double bl, double br){
+  public Fish(double x, double y, int i, double w, double c, String s, double wl, double fl, double bl, double br){
     super(x, y);
     id = i;
     species = s;
     weight = w;
-    Image fishImage = new Image("bass.png");
+    cost = c;
+    Image fishImage = new Image("fish_sprites/bass.png");
     this.sprite = new ImageView(fishImage);
     caught = false;
     destX = x;
@@ -59,10 +59,12 @@ public class Fish extends Movable {
   public void setSprite(ImageView sprite) { this.sprite = sprite; }
   public void setSpecies(String s) { this.species = s; }
   public void setWeight(double w) { this.weight = w; }
+  public void setCost(double c) { this.cost = c; }
   public void setId(int i) { this.id = i; }
 
   public String getSpecies(){ return species; }
   public double getWeight(){ return weight; }
+  public double getCost(){ return cost; }
   public ImageView getSprite(){ return sprite; }
   public int getId(){ return id; }
 

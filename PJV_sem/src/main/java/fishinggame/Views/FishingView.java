@@ -57,9 +57,9 @@ public class FishingView {
   // Constants
   final int RESOLUTION_X;
   final int RESOLUTION_Y;
-  final double BOBBER_START_X = 200;
-  final double BOBBER_START_Y = 200;
-  final double WATER_LEVEL = BOBBER_START_Y + 150;
+  final public static double BOBBER_START_X = 200;
+  final public static double BOBBER_START_Y = 200;
+  final public static double WATER_LEVEL = 350;
   final double FLOOR_LEVEL = WATER_LEVEL + 10000;
   final double OPPOSITE_BANK = 10000;
   final double BOBBER_SIZE = 10;
@@ -249,7 +249,7 @@ public class FishingView {
     for(int i = 0; i < n; i++){
       double destX = ThreadLocalRandom.current().nextInt((int) boundL, (int) boundR + 1);
       double destY = ThreadLocalRandom.current().nextInt((int) boundT, (int) boundB + 1);
-      Fish f = new Fish(destX, destY, i, 10, species, boundT, boundB, boundL, boundR);
+      Fish f = new Fish(destX, destY, i, 10, 5, species, boundT, boundB, boundL, boundR);
       fish.add(f);
     }
   }
