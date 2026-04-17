@@ -140,11 +140,9 @@ public class FishingView {
 
   public void assets(){
     // Background
-    double tx = ((double)RESOLUTION_X / 2) - BOBBER_START_X;
-    double ty = ((double)RESOLUTION_Y / 2) - BOBBER_START_Y - INITIAL_LINE_LENGTH;
-    ImageView background = new ImageView(new Image("test_background.png", 6000, 1350, true, true));
-    background.setX(-tx);
-    background.setY(-ty);
+    ImageView background = new ImageView(new Image("test_background.png", 8000, 2000, true, true));
+    background.setX(-2000);
+    background.setY(-701);
     worldLayer.getChildren().add(background);
 
     Line waterSurface = new Line(BOBBER_START_X, WATER_LEVEL, OPPOSITE_BANK, WATER_LEVEL);

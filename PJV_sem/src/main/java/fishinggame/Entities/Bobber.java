@@ -60,7 +60,7 @@ public class Bobber extends Movable {
       setVelocityX(0);
     }
 
-    System.out.println("(" + getPosX() + ", " + getPosY() + ")");
+    //System.out.println("(" + getPosX() + ", " + getPosY() + ")");
     return true;
   }
 
