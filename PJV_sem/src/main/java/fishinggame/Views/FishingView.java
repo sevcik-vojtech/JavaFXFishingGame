@@ -8,7 +8,6 @@ import fishinggame.Entities.Hook;
 import fishinggame.GameState;
 import javafx.animation.AnimationTimer;
 import javafx.geometry.Orientation;
-import javafx.geometry.Side;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -20,13 +19,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import java.util.ArrayList;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class FishingView {
   Group worldLayer;
   Group uiLayer;
   Pane fishingPane;
-  Pane worldPane;
 
   // Entities
   Bobber bobber;
@@ -80,9 +77,7 @@ public class FishingView {
     worldLayer = new Group();
     uiLayer = new Group();
     fishingPane = new Pane();
-    worldPane = new Pane();
-    worldPane.getChildren().add(worldLayer);
-    fishingPane.getChildren().addAll(worldPane, uiLayer);
+    fishingPane.getChildren().addAll(worldLayer, uiLayer);
     bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.RED);
     hook = new Hook(BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH, 5, Color.GREEN);
     fish = new ArrayList<>();
@@ -91,29 +86,6 @@ public class FishingView {
     start = false;
     reelingIn = false;
     onMarket = onM;
-
-    // Backround
-    Image backroundImage = new Image("test_backround.png");
-    double focalX = BOBBER_START_X;
-    double focalY = BOBBER_START_Y + INITIAL_LINE_LENGTH;
-    double tx = ((double)RESOLUTION_X / 2) - focalX;
-    double ty = ((double)RESOLUTION_Y / 2) - focalY;
-    BackgroundSize worldSize = new BackgroundSize(
-      6000,
-      1350,
-      false, false, false, false
-    );
-    BackgroundImage background = new BackgroundImage(
-      backroundImage,
-      BackgroundRepeat.NO_REPEAT,
-      BackgroundRepeat.NO_REPEAT,
-      new BackgroundPosition(
-        Side.LEFT, tx, false, // Position the image's (0,0) at the calculated tx
-        Side.TOP, ty, false    // Position the image's (0,0) at the calculated ty
-      ),
-      worldSize
-    );
-    worldPane.setBackground(new Background(background));
 
     generateFish();
     updateCamera(hook.getPosX(), hook.getPosY());
@@ -167,6 +139,14 @@ public class FishingView {
   }
 
   public void assets(){
+    // Background
+    double tx = ((double)RESOLUTION_X / 2) - BOBBER_START_X;
+    double ty = ((double)RESOLUTION_Y / 2) - BOBBER_START_Y - INITIAL_LINE_LENGTH;
+    ImageView background = new ImageView(new Image("test_background.png", 6000, 1350, true, true));
+    background.setX(-tx);
+    background.setY(-ty);
+    worldLayer.getChildren().add(background);
+
     Line waterSurface = new Line(BOBBER_START_X, WATER_LEVEL, OPPOSITE_BANK, WATER_LEVEL);
     worldLayer.getChildren().add(waterSurface);
 
@@ -229,8 +209,8 @@ public class FishingView {
   public void buildScene(){
     worldLayer.getChildren().clear();
     uiLayer.getChildren().clear();
-    controls();
     assets();
+    controls();
     printBasket();
 
     worldLayer.getChildren().add(bobber.getSprite());
@@ -278,8 +258,8 @@ public class FishingView {
     double ty = ((double)RESOLUTION_Y / 2) - hookY;
 
     // Apply the movement to the world container
-    worldPane.setTranslateX(tx);
-    worldPane.setTranslateY(ty);
+    worldLayer.setTranslateX(tx);
+    worldLayer.setTranslateY(ty);
   }
 
   void printBasket(){
