@@ -22,7 +22,7 @@ public class Fish extends Movable {
   double destX, destY;
   private boolean isResting = false;
   private long waitEndTime = 0;
-  boolean facingLeft = true;
+  boolean facingLeft;
 
   // Constants
   final double HOOK_TOLERANCE = 1;
@@ -53,6 +53,7 @@ public class Fish extends Movable {
     caught = false;
     destX = x;
     destY = y;
+    facingLeft = true;
   }
 
   // Spawn at (x, y)
@@ -74,6 +75,7 @@ public class Fish extends Movable {
     caught = false;
     destX = x;
     destY = y;
+    facingLeft = true;
   }
 
   @Override
@@ -101,7 +103,7 @@ public class Fish extends Movable {
 
   private void faceTheRightWay(){
     if((destX < this.posX && !facingLeft) || (destX > this.posX && facingLeft)){
-      sprite.setScaleX(-1);
+      sprite.setScaleX(sprite.getScaleX() * -1);
       facingLeft = !facingLeft;
     }
   }
