@@ -2,6 +2,8 @@ package fishinggame.Views;
 
 import fishinggame.Entities.Bobber;
 import fishinggame.Entities.Fish;
+import fishinggame.Entities.FishSpecies.Bass;
+import fishinggame.Entities.FishSpecies.Catfish;
 import fishinggame.Entities.Hook;
 import fishinggame.GameState;
 import javafx.animation.AnimationTimer;
@@ -242,18 +244,8 @@ public class FishingView {
   }
 
   public void generateFish(){
-    generateFishSpecies(10, "Bass", WATER_LEVEL, 700, BOBBER_START_X + 40, 2000);
-    generateFishSpecies(5, "Catfish", 700, 1000, BOBBER_START_X + 40, 2000);
-  }
-
-  public void generateFishSpecies(int n, String species, double boundT,
-                              double boundB, double boundL, double boundR){
-    for(int i = 0; i < n; i++){
-      Fish f = new Fish(i, 10, 5, 100, species,
-                        new ImageView(new Image("fish_sprites/bass.png")),
-                        boundT, boundB, boundL, boundR);
-      fish.add(f);
-    }
+    for(int i = 0; i < 10; i++){ fish.add(new Bass(i)); }
+    for(int i = 10; i < 15; i++){ fish.add(new Catfish(i)); }
   }
 
   public void updateCamera(double hookX, double hookY) {
