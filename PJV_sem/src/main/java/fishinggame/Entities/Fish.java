@@ -1,5 +1,6 @@
 package fishinggame.Entities;
 
+import fishinggame.Views.FishingView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -8,41 +9,71 @@ import java.util.concurrent.ThreadLocalRandom;
 import static java.lang.Math.abs;
 
 public class Fish extends Movable {
-  String species;
+  // Attributes
+  int id;
   double weight;
   double cost;
+  double movementSpeed;
+  String species;
   ImageView sprite;
+
+  // Internal variables
   boolean caught;
   double destX, destY;
   private boolean isResting = false;
   private long waitEndTime = 0;
-  int id;
   boolean facingLeft = true;
 
+  // Constants
   final double HOOK_TOLERANCE = 1;
   final double SEARCH_RADIUS = 30;
   final double BOUND_T;
   final double BOUND_B;
   final double BOUND_L;
   final double BOUND_R;
-  final double MOVEMENT_SPEED;
 
-  public Fish(double x, double y, int i, double w, double c, String s, double wl, double fl, double bl, double br){
+  // Random spawn within bounds
+  public Fish(int id, double weight, double cost,
+              double movementSpeed, String species, ImageView sprite,
+              double boundT, double boundB, double boundL, double boundR){
+    int x = ThreadLocalRandom.current().nextInt((int)boundL, (int)boundR + 1);
+    int y = ThreadLocalRandom.current().nextInt((int)boundT, (int)boundB + 1);
     super(x, y);
-    id = i;
-    species = s;
-    weight = w;
-    cost = c;
-    Image fishImage = new Image("fish_sprites/bass.png");
-    this.sprite = new ImageView(fishImage);
+    this.id = id;
+    this.weight = weight;
+    this.cost = cost;
+    this.movementSpeed = movementSpeed;
+    this.species = species;
+    this.sprite = sprite;
+    BOUND_T = boundT;
+    BOUND_B = boundB;
+    BOUND_L = boundL;
+    BOUND_R = boundR;
+
     caught = false;
     destX = x;
     destY = y;
-    BOUND_T = wl;
-    BOUND_B = fl;
-    BOUND_L = bl;
-    BOUND_R = br;
-    MOVEMENT_SPEED = 100;
+  }
+
+  // Spawn at (x, y)
+  public Fish(double x, double y, int id, double weight, double cost,
+              double movementSpeed, String species, ImageView sprite,
+              double boundT, double boundB, double boundL, double boundR){
+    super(x, y);
+    this.id = id;
+    this.weight = weight;
+    this.cost = cost;
+    this.movementSpeed = movementSpeed;
+    this.species = species;
+    this.sprite = sprite;
+    BOUND_T = boundT;
+    BOUND_B = boundB;
+    BOUND_L = boundL;
+    BOUND_R = boundR;
+
+    caught = false;
+    destX = x;
+    destY = y;
   }
 
   @Override
@@ -128,8 +159,8 @@ public class Fish extends Movable {
     double distance = Math.sqrt(diffX * diffX + diffY * diffY);
     double speedModX = ThreadLocalRandom.current().nextInt(5, 10 + 1);
     double speedModY = ThreadLocalRandom.current().nextInt(5, 10 + 1);
-    setVelocityX((diffX / distance) * MOVEMENT_SPEED * (speedModX / 10));
-    setVelocityY((diffY / distance) * MOVEMENT_SPEED * (speedModY / 10));
+    setVelocityX((diffX / distance) * movementSpeed * (speedModX / 10));
+    setVelocityY((diffY / distance) * movementSpeed * (speedModY / 10));
 
     // move based on velocity
     setPosX(getPosX() + getVelocityX() * dTime);

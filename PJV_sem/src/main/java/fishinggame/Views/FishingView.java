@@ -10,6 +10,8 @@ import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -247,9 +249,9 @@ public class FishingView {
   public void generateFishSpecies(int n, String species, double boundT,
                               double boundB, double boundL, double boundR){
     for(int i = 0; i < n; i++){
-      double destX = ThreadLocalRandom.current().nextInt((int) boundL, (int) boundR + 1);
-      double destY = ThreadLocalRandom.current().nextInt((int) boundT, (int) boundB + 1);
-      Fish f = new Fish(destX, destY, i, 10, 5, species, boundT, boundB, boundL, boundR);
+      Fish f = new Fish(i, 10, 5, 100, species,
+                        new ImageView(new Image("fish_sprites/bass.png")),
+                        boundT, boundB, boundL, boundR);
       fish.add(f);
     }
   }
