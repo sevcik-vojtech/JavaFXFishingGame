@@ -1,11 +1,7 @@
 package fishinggame.Entities;
 
-import fishinggame.Views.FishingView;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 import java.util.concurrent.ThreadLocalRandom;
-
 import static java.lang.Math.abs;
 
 public class Fish extends Movable {
@@ -20,7 +16,7 @@ public class Fish extends Movable {
   // Internal variables
   boolean caught;
   double destX, destY;
-  private boolean isResting = false;
+  private boolean isResting;
   private long waitEndTime = 0;
   boolean facingLeft;
 
@@ -54,6 +50,7 @@ public class Fish extends Movable {
     destX = x;
     destY = y;
     facingLeft = true;
+    isResting = true;
   }
 
   // Spawn at (x, y)
@@ -76,6 +73,7 @@ public class Fish extends Movable {
     destX = x;
     destY = y;
     facingLeft = true;
+    isResting = true;
   }
 
   @Override
