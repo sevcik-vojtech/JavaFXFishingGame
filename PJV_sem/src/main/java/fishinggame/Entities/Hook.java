@@ -1,17 +1,21 @@
 package fishinggame.Entities;
 
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
+import static java.lang.Math.abs;
+
 public class Hook extends Movable {
-  private Circle sprite;
+  private ImageView sprite;
   boolean caught;
   Fish caughtFish;
   boolean firstTug = false;
 
   public Hook(double x, double y, double s, Color c){
     super(x, y);
-    sprite = new Circle(x, y, s, c);
+    sprite = new ImageView(new Image("hook.png"));
     caught = false;
   }
 
@@ -79,7 +83,8 @@ public class Hook extends Movable {
       setVelocityY(getVelocityY() * 0.7);
     }
 
-    if(firstTug){
+    // Second condition fixes jitter
+    if(firstTug && abs(getPosX() - bobberX) >= 0.1){
       // Apply velocity
       setPosX(getPosX() + getVelocityX() * dTime * 100);
       setPosY(getPosY() + getVelocityY() * dTime * 100);
