@@ -32,7 +32,7 @@ public class Fish extends Movable {
 
   // Random spawn within bounds
   public Fish(int id, double weight, double cost,
-              double movementSpeed, String species, ImageView sprite,
+              double movementSpeed, String species, ImageView sprite, int spriteOffsetX,
               double boundT, double boundB, double boundL, double boundR){
     int x = ThreadLocalRandom.current().nextInt((int)boundL, (int)boundR + 1);
     int y = ThreadLocalRandom.current().nextInt((int)boundT, (int)boundB + 1);
@@ -43,9 +43,9 @@ public class Fish extends Movable {
     this.movementSpeed = movementSpeed;
     this.species = species;
     this.sprite = sprite;
-    spriteOffsetX = 4;
+    this.spriteOffsetX = spriteOffsetX;
     spriteOffsetY = (int)sprite.getImage().getHeight()/2;
-    this.sprite.setX(x - spriteOffsetX);
+    this.sprite.setX(x - this.spriteOffsetX);
     this.sprite.setY(y - spriteOffsetY);
     BOUND_T = boundT;
     BOUND_B = boundB;
@@ -61,7 +61,7 @@ public class Fish extends Movable {
 
   // Spawn at (x, y)
   public Fish(double x, double y, int id, double weight, double cost,
-              double movementSpeed, String species, ImageView sprite,
+              double movementSpeed, String species, ImageView sprite, int spriteOffsetX,
               double boundT, double boundB, double boundL, double boundR){
     super(x, y);
     this.id = id;
@@ -70,9 +70,9 @@ public class Fish extends Movable {
     this.movementSpeed = movementSpeed;
     this.species = species;
     this.sprite = sprite;
-    spriteOffsetX = 4;
+    this.spriteOffsetX = spriteOffsetX;
     spriteOffsetY = (int)sprite.getImage().getHeight()/2;
-    this.sprite.setX(x - spriteOffsetX);
+    this.sprite.setX(x - this.spriteOffsetX);
     this.sprite.setY(y - spriteOffsetY);
     BOUND_T = boundT;
     BOUND_B = boundB;

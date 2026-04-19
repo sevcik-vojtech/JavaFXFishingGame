@@ -91,16 +91,15 @@ public class ShopView {
     sellAllFishButton.setPrefSize(225, 300);
     sellAllFishButton.setOnAction(e -> sellAllFish());
     items.getChildren().add(sellAllFishButton);
-    // TODO link balanceLabel to the actual value of coins
     items.getChildren().add(
       shopItem(
         "Line",
         "Adds 50cm of line to catch deeper-living fish",
-        300,
+        state.getPrice("Line"),
         () -> {
-          if(state.getCoins() >= 300){
+          if(state.getCoins() >= state.getPrice("Line")){
             state.setLineLength(state.getLineLength() + 50);
-            state.setCoins(state.getCoins() - 300);
+            state.setCoins(state.getCoins() - state.getPrice("Line"));
             balanceLabel.setText("Coins: " + state.getCoins());
           }
         })
@@ -109,28 +108,14 @@ public class ShopView {
       shopItem(
         "Rod upgrade",
         "Upgrades your rod to cast further",
-        450,
+        state.getPrice("Rod Upgrade"),
         () -> {
-          if(state.getCoins() >= 450){
+          if(state.getCoins() >= state.getPrice("Line")){
             state.setCastPower(state.getCastPower() + 2);
-            state.setCoins(state.getCoins() - 450);
+            state.setCoins(state.getCoins() - state.getPrice("Line"));
             balanceLabel.setText("Coins: " + state.getCoins());
           }
         })
-    );
-    items.getChildren().add(
-      shopItem(
-        "Yellow bobber",
-        "DUMMY",
-        600,
-        () -> {})
-    );
-    items.getChildren().add(
-      shopItem(
-        "Purple bobber",
-        "DUMMY",
-        900,
-        () -> {})
     );
     uiLayer.getChildren().add(items);
   }
