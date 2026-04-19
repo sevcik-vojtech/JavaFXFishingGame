@@ -12,6 +12,8 @@ public class Fish extends Movable {
   double movementSpeed;
   String species;
   ImageView sprite;
+  int spriteOffsetX;
+  int spriteOffsetY;
 
   // Internal variables
   boolean caught;
@@ -41,6 +43,10 @@ public class Fish extends Movable {
     this.movementSpeed = movementSpeed;
     this.species = species;
     this.sprite = sprite;
+    spriteOffsetX = 4;
+    spriteOffsetY = (int)sprite.getImage().getHeight()/2;
+    this.sprite.setX(x - spriteOffsetX);
+    this.sprite.setY(y - spriteOffsetY);
     BOUND_T = boundT;
     BOUND_B = boundB;
     BOUND_L = boundL;
@@ -64,6 +70,10 @@ public class Fish extends Movable {
     this.movementSpeed = movementSpeed;
     this.species = species;
     this.sprite = sprite;
+    spriteOffsetX = 4;
+    spriteOffsetY = (int)sprite.getImage().getHeight()/2;
+    this.sprite.setX(x - spriteOffsetX);
+    this.sprite.setY(y - spriteOffsetY);
     BOUND_T = boundT;
     BOUND_B = boundB;
     BOUND_L = boundL;
@@ -79,12 +89,12 @@ public class Fish extends Movable {
   @Override
   public void setPosX(double posX) {
     this.posX = posX;
-    sprite.setX(posX);
+    sprite.setX(posX - spriteOffsetX);
   }
   @Override
   public void setPosY(double posY) {
     this.posY = posY;
-    sprite.setY(posY);
+    sprite.setY(posY - spriteOffsetY);
   }
 
   public void setSprite(ImageView sprite) { this.sprite = sprite; }
@@ -100,9 +110,20 @@ public class Fish extends Movable {
   public int getId(){ return id; }
 
   private void faceTheRightWay(){
-    if((destX < this.posX && !facingLeft) || (destX > this.posX && facingLeft)){
-      sprite.setScaleX(sprite.getScaleX() * -1);
-      facingLeft = !facingLeft;
+    if((destX < this.posX && !facingLeft) ||
+       (destX > this.posX && facingLeft)){
+      flip();
+    }
+  }
+
+  private void flip(){
+    sprite.setScaleX(sprite.getScaleX() * -1);
+    facingLeft = !facingLeft;
+    if(spriteOffsetX == 4){
+      spriteOffsetX = (int)sprite.getImage().getWidth() - 4;
+    }
+    else{
+      spriteOffsetX = 4;
     }
   }
 
@@ -120,6 +141,9 @@ public class Fish extends Movable {
       caught = true;
       hook.setCaught(true);
       hook.setCaughtFish(this);
+      if(!facingLeft){
+        flip();
+      }
       return;
     }
 
