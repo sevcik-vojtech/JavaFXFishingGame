@@ -1,38 +1,40 @@
 package fishinggame.Entities;
 
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 public class Bobber extends Movable {
-  private Circle sprite;
+  private ImageView sprite;
+  private final int spriteOffset;
 
   public Bobber(double x, double y, double s, Color c){
     super(x, y);
-    sprite = new Circle(x, y, s, c);
+    Image bobberImage = new Image("bobber.png");
+    spriteOffset = (int)bobberImage.getWidth()/2;
+    sprite = new ImageView(bobberImage);
+    sprite.setX(x - spriteOffset);
+    sprite.setY(y - spriteOffset);
+
   }
 
   @Override
   public void setPosX(double posX) {
     this.posX = posX;
-    sprite.setCenterX(posX);
+    sprite.setX(posX - spriteOffset);
   }
   @Override
   public void setPosY(double posY) {
     this.posY = posY;
-    sprite.setCenterY(posY);
+    sprite.setY(posY - spriteOffset);
   }
 
-  public void setSprite(Circle sprite) {
+  public void setSprite(ImageView sprite) {
     this.sprite = sprite;
   }
-  public void setSpriteColor(Color c) {
-    this.sprite.setFill(c);
-  }
-  public void setSpriteRadius(double s) {
-    this.sprite.setRadius(s);
-  }
 
-  public Circle getSprite(){
+  public ImageView getSprite(){
     return sprite;
   }
 

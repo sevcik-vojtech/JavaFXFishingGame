@@ -9,40 +9,39 @@ import static java.lang.Math.abs;
 
 public class Hook extends Movable {
   private ImageView sprite;
+  int spriteOffset;
   boolean caught;
   Fish caughtFish;
   boolean firstTug = false;
 
   public Hook(double x, double y, double s, Color c){
     super(x, y);
-    sprite = new ImageView(new Image("hook.png"));
+    Image hookImage = new Image("hook.png");
+    sprite = new ImageView(hookImage);
+    spriteOffset = (int)hookImage.getWidth()/2;
+    sprite.setX(x - spriteOffset);
+    sprite.setY(y);
     caught = false;
   }
 
   @Override
   public void setPosX(double posX) {
     this.posX = posX;
-    sprite.setCenterX(posX);
+    sprite.setX(posX - spriteOffset);
   }
   @Override
   public void setPosY(double posY) {
     this.posY = posY;
-    sprite.setCenterY(posY);
+    sprite.setY(posY);
   }
 
-  public void setSprite(Circle sprite) {
+  public void setSprite(ImageView sprite) {
     this.sprite = sprite;
-  }
-  public void setSpriteColor(Color c) {
-    this.sprite.setFill(c);
-  }
-  public void setSpriteRadius(double s) {
-    this.sprite.setRadius(s);
   }
   public void setCaught(boolean c){ this.caught = c; }
   public void setCaughtFish(Fish c){ this.caughtFish = c; }
 
-  public Circle getSprite(){
+  public ImageView getSprite(){
     return sprite;
   }
   public boolean getCaught(){ return this.caught; }
