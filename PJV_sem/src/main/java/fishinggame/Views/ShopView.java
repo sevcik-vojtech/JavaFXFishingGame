@@ -3,6 +3,7 @@ package fishinggame.Views;
 import fishinggame.GameState;
 import javafx.animation.AnimationTimer;
 import javafx.event.ActionEvent;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
@@ -53,15 +54,23 @@ public class ShopView {
   }
 
   public void controls(){
-    Button lakeButton = new Button("Lake ->");
-    lakeButton.setLayoutX(RESOLUTION_X - 70);
-    lakeButton.setOnAction(event -> onLake.run());
-    uiLayer.getChildren().add(lakeButton);
+    HBox hBox = new HBox();
+    hBox.setPadding(new Insets(5));
+    hBox.prefWidthProperty().bind(shopPane.widthProperty());
+    uiLayer.getChildren().add(hBox);
 
+    generateShopWindow(hBox);
+
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
+
+    VBox topRight = new VBox();
+    Button lakeButton = new Button("Lake ->");
+    lakeButton.setOnAction(event -> onLake.run());
     balanceLabel = new Label("Coins: " + state.getCoins());
-    balanceLabel.setLayoutY(25);
-    balanceLabel.setLayoutX(RESOLUTION_X - 70);
-    uiLayer.getChildren().add(balanceLabel);
+    topRight.getChildren().addAll(lakeButton, balanceLabel);
+
+    hBox.getChildren().addAll(spacer, topRight);
   }
 
   public void buildScene(){
@@ -69,8 +78,6 @@ public class ShopView {
     uiLayer.getChildren().clear();
     assets();
     controls();
-
-    generateShopWindow();
   }
 
   public Pane getShopPane(){
@@ -85,8 +92,7 @@ public class ShopView {
     balanceLabel.setText("Coins: " + state.getCoins());
   }
 
-  private void generateShopWindow(){
-    HBox items = new HBox();
+  private void generateShopWindow(HBox items){
     Button sellAllFishButton = new Button("Sell all fish");
     sellAllFishButton.setPrefSize(225, 300);
     sellAllFishButton.setOnAction(e -> sellAllFish());
@@ -117,7 +123,6 @@ public class ShopView {
           }
         })
     );
-    uiLayer.getChildren().add(items);
   }
 
   private VBox shopItem(String name, String desc, Integer price, Runnable onPurchase){
