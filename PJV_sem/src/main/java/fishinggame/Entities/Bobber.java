@@ -9,7 +9,7 @@ public class Bobber extends Movable {
   private ImageView sprite;
   private final int spriteOffset;
 
-  public Bobber(double x, double y, double s, Color c){
+  public Bobber(double x, double y){
     super(x, y);
     Image bobberImage = new Image("bobber.png");
     spriteOffset = (int)bobberImage.getWidth()/2;

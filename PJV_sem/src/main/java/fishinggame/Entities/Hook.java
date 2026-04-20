@@ -3,7 +3,6 @@ package fishinggame.Entities;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 
 import static java.lang.Math.abs;
 
@@ -14,7 +13,7 @@ public class Hook extends Movable {
   Fish caughtFish;
   boolean firstTug = false;
 
-  public Hook(double x, double y, double s, Color c){
+  public Hook(double x, double y){
     super(x, y);
     Image hookImage = new Image("hook.png");
     sprite = new ImageView(hookImage);

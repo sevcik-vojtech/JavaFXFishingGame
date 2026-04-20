@@ -7,6 +7,7 @@ import fishinggame.Entities.FishSpecies.Catfish;
 import fishinggame.Entities.Hook;
 import fishinggame.GameState;
 import javafx.animation.AnimationTimer;
+import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
@@ -50,10 +51,8 @@ public class FishingView {
   boolean reelingIn;
 
   // Attributes
-  double maxLineLength = 500;
   double lineLength = 0;
   int reelInSpeed = 3;
-  int maxThrowPower = 20;
 
   // Constants
   final int RESOLUTION_X;
@@ -62,8 +61,7 @@ public class FishingView {
   final public static double BOBBER_START_Y = 200;
   final public static double WATER_LEVEL = 350;
   final double FLOOR_LEVEL = WATER_LEVEL + 1000;
-  final double OPPOSITE_BANK = 6000;
-  final double BOBBER_SIZE = 10;
+  final double OPPOSITE_BANK = 8000;
   final double GRAVITY = 0.5;
   final double INITIAL_LINE_LENGTH = 40;
   final double SLIDER_LENGTH = 100;
@@ -78,8 +76,8 @@ public class FishingView {
     uiLayer = new Group();
     fishingPane = new Pane();
     fishingPane.getChildren().addAll(worldLayer, uiLayer);
-    bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y, BOBBER_SIZE, Color.RED);
-    hook = new Hook(BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH, 5, Color.GREEN);
+    bobber = new Bobber(BOBBER_START_X, BOBBER_START_Y);
+    hook = new Hook(BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH);
     fish = new ArrayList<>();
     rodBobberLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y);
     bobberHookLine = new Line(BOBBER_START_X, BOBBER_START_Y, BOBBER_START_X, BOBBER_START_Y + INITIAL_LINE_LENGTH);
@@ -182,15 +180,20 @@ public class FishingView {
     sliderLength.setScaleY(-1);
     worldLayer.getChildren().add(sliderLength);
 
-    VBox topLeftBox = new VBox();
-    uiLayer.getChildren().add(topLeftBox);
+    HBox topBar = new HBox();
+    topBar.setPadding(new Insets(5));
+    topBar.prefWidthProperty().bind(fishingPane.widthProperty());
+    uiLayer.getChildren().add(topBar);
 
+    // Top left box
+    VBox topLeftBox = new VBox();
     Button marketButton = new Button("<- Market");
     marketButton.setOnAction(event -> onMarket.run());
-    topLeftBox.getChildren().add(marketButton);
-
     basketLabel = new Label();
-    topLeftBox.getChildren().add(basketLabel);
+    topLeftBox.getChildren().addAll(marketButton, basketLabel);
+
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
 
     Button resetButton = new Button("RESET");
     resetButton.setLayoutX(RESOLUTION_X - 50);
@@ -202,6 +205,8 @@ public class FishingView {
       updateCamera(hook.getPosX(), hook.getPosY());
     });
     uiLayer.getChildren().add(resetButton);
+
+    topBar.getChildren().addAll(topLeftBox, spacer, resetButton);
   }
 
   public void buildScene(){
