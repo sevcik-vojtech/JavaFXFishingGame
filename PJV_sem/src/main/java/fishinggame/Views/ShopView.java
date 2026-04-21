@@ -85,10 +85,7 @@ public class ShopView {
   }
 
   public void sellAllFish(){
-    for(Map.Entry<String, Integer> entry : state.getFishBasket().getBasket().entrySet()){
-      state.addCoins(state.getPrice(entry.getKey()) * entry.getValue());
-    }
-    state.getFishBasket().clearBasket();
+    state.addCoins(state.getFishBasket().sellFish());
     balanceLabel.setText("Coins: " + state.getCoins());
   }
 

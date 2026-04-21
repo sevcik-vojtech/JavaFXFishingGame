@@ -8,7 +8,7 @@ public class Fish extends Movable {
   // Attributes
   int id;
   double weight;
-  double cost;
+  int cost;
   double movementSpeed;
   String species;
   ImageView sprite;
@@ -31,7 +31,7 @@ public class Fish extends Movable {
   final double BOUND_R;
 
   // Random spawn within bounds
-  public Fish(int id, double weight, double cost,
+  public Fish(int id, double weight, int cost,
               double movementSpeed, String species, ImageView sprite, int spriteOffsetX,
               double boundT, double boundB, double boundL, double boundR){
     int x = ThreadLocalRandom.current().nextInt((int)boundL, (int)boundR + 1);
@@ -60,7 +60,7 @@ public class Fish extends Movable {
   }
 
   // Spawn at (x, y)
-  public Fish(double x, double y, int id, double weight, double cost,
+  public Fish(double x, double y, int id, double weight, int cost,
               double movementSpeed, String species, ImageView sprite, int spriteOffsetX,
               double boundT, double boundB, double boundL, double boundR){
     super(x, y);
@@ -100,12 +100,12 @@ public class Fish extends Movable {
   public void setSprite(ImageView sprite) { this.sprite = sprite; }
   public void setSpecies(String s) { this.species = s; }
   public void setWeight(double w) { this.weight = w; }
-  public void setCost(double c) { this.cost = c; }
+  public void setCost(int c) { this.cost = c; }
   public void setId(int i) { this.id = i; }
 
   public String getSpecies(){ return species; }
   public double getWeight(){ return weight; }
-  public double getCost(){ return cost; }
+  public int getCost(){ return cost; }
   public ImageView getSprite(){ return sprite; }
   public int getId(){ return id; }
 

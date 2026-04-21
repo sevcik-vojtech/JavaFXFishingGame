@@ -117,7 +117,7 @@ public class FishingView {
      // Catch reeled in fish
      if(!start && hook.getCaught()){
        hook.setCaught(false);
-       state.getFishBasket().add(hook.getCaughtFish().getSpecies());
+       state.getFishBasket().add(hook.getCaughtFish());
        fish.remove(hook.getCaughtFish());
        worldLayer.getChildren().remove(hook.getCaughtFish().getSprite());
        hook.setCaughtFish(null);
