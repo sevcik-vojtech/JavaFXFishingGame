@@ -4,6 +4,8 @@ import fishinggame.Entities.Bobber;
 import fishinggame.Entities.Fish;
 import fishinggame.Entities.FishSpecies.Bass;
 import fishinggame.Entities.FishSpecies.Catfish;
+import fishinggame.Entities.FishSpecies.LakeLobster;
+import fishinggame.Entities.FishSpecies.LakeSquid;
 import fishinggame.Entities.Hook;
 import fishinggame.GameState;
 import javafx.animation.AnimationTimer;
@@ -35,7 +37,6 @@ public class FishingView {
   Line rodBobberLine;
   Line bobberHookLine;
   Label basketLabel;
-  Label balanceLabel;
 
   // Controls
   Slider sliderX;
@@ -60,8 +61,8 @@ public class FishingView {
   final public static double BOBBER_START_X = 200;
   final public static double BOBBER_START_Y = 200;
   final public static double WATER_LEVEL = 350;
-  final double FLOOR_LEVEL = WATER_LEVEL + 1000;
-  final double OPPOSITE_BANK = 8000;
+  final public static double FLOOR_LEVEL = WATER_LEVEL + 1000;
+  final public static double OPPOSITE_BANK = 8000;
   final double GRAVITY = 0.5;
   final double INITIAL_LINE_LENGTH = 40;
   final double SLIDER_LENGTH = 100;
@@ -253,7 +254,9 @@ public class FishingView {
 
   public void generateFish(){
     for(int i = 0; i < 10; i++){ fish.add(new Bass(i)); }
-    for(int i = 10; i < 15; i++){ fish.add(new Catfish(i)); }
+    for(int i = 10; i < 20; i++){ fish.add(new Catfish(i)); }
+    for(int i = 20; i < 30; i++){ fish.add(new LakeLobster(i)); }
+    for(int i = 30; i < 40; i++){ fish.add(new LakeSquid(i)); }
   }
 
   public void updateCamera(double hookX, double hookY) {

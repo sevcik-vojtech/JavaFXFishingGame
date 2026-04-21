@@ -6,7 +6,7 @@ public class GameState {
   private double lineLength;
   private double castPower;
   private SCREEN screenState;
-  private PriceList pricelist;
+  private final PriceList pricelist;
 
   public enum SCREEN{
     FISHING,
@@ -16,7 +16,7 @@ public class GameState {
   GameState(){
     fishBasket = new FishBasket();
     coins = 0;
-    lineLength = 200;
+    lineLength = 1000;
     castPower = 20;
     screenState = SCREEN.FISHING;
     pricelist = new PriceList();
