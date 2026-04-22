@@ -1,5 +1,6 @@
 package fishinggame.Entities;
 
+import fishinggame.Views.FishingView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
@@ -11,7 +12,6 @@ public class Hook extends Movable {
   int spriteOffset;
   boolean caught;
   Fish caughtFish;
-  boolean firstTug = false;
 
   public Hook(double x, double y){
     super(x, y);
@@ -50,14 +50,16 @@ public class Hook extends Movable {
     grav *= 5; // Hook needs to be more responsive
     setVelocityY(getVelocityY() + grav);
 
+    if(bobberY < FishingView.WATER_LEVEL && lineLength > 300){
+      lineLength = 300;
+    }
+
     double dx = getPosX() - bobberX;
     double dy = getPosY() - bobberY;
     double currentDist = Math.sqrt(dx * dx + dy * dy);
 
     // Line
     if (currentDist > lineLength) {
-      firstTug = true;
-
       // Set hook to be at the end of the line
       double ratio = lineLength / currentDist;
       setPosX(bobberX + dx * ratio);
@@ -81,8 +83,8 @@ public class Hook extends Movable {
       setVelocityY(getVelocityY() * 0.7);
     }
 
-    // Second condition fixes jitter
-    if(firstTug && abs(getPosX() - bobberX) >= 0.1){
+    // Condition fixes jitter
+    if(abs(getPosX() - bobberX) >= 0.1){
       // Apply velocity
       setPosX(getPosX() + getVelocityX() * dTime * 100);
       setPosY(getPosY() + getVelocityY() * dTime * 100);
@@ -90,7 +92,6 @@ public class Hook extends Movable {
 
     if(bobberX <= 240){
       reset();
-      firstTug = false;
     }
   }
 }

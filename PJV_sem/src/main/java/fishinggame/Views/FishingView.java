@@ -61,7 +61,8 @@ public class FishingView {
   final public static double BOBBER_START_X = 200;
   final public static double BOBBER_START_Y = 200;
   final public static double WATER_LEVEL = 350;
-  final public static double FLOOR_LEVEL = WATER_LEVEL + 1000;
+  final public static double FLOOR_LEVEL = WATER_LEVEL + 950;
+  final public static double BANK = 240;
   final public static double OPPOSITE_BANK = 8000;
   final double GRAVITY = 0.5;
   final double INITIAL_LINE_LENGTH = 40;
@@ -139,18 +140,18 @@ public class FishingView {
 
   public void assets(){
     // Background
-    ImageView background = new ImageView(new Image("test_background.png", 8000, 2000, true, true));
+    ImageView background = new ImageView(new Image("test_background.png", 10000, 3000, true, true));
     background.setX(-2000);
-    background.setY(-701);
+    background.setY(-1201);
     worldLayer.getChildren().add(background);
 
-    Line waterSurface = new Line(BOBBER_START_X, WATER_LEVEL, OPPOSITE_BANK, WATER_LEVEL);
-    worldLayer.getChildren().add(waterSurface);
+    /*Line waterSurface = new Line(BOBBER_START_X, WATER_LEVEL, OPPOSITE_BANK, WATER_LEVEL);
+    worldLayer.getChildren().add(waterSurface);*/
 
-    Rectangle shore = new Rectangle(BOBBER_START_X + 10040, FLOOR_LEVEL, Color.GREEN);
+    /*Rectangle shore = new Rectangle(BOBBER_START_X + 10040, FLOOR_LEVEL, Color.GREEN);
     shore.setX(-10000);
     shore.setY(BOBBER_START_Y + 100);
-    worldLayer.getChildren().add(shore);
+    worldLayer.getChildren().add(shore);*/
 
     worldLayer.getChildren().add(rodBobberLine);
     worldLayer.getChildren().add(bobberHookLine);
