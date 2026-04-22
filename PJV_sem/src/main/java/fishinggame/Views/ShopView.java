@@ -100,7 +100,8 @@ public class ShopView {
         "Adds 50cm of line to catch deeper-living fish",
         state.getPrice("Line"),
         () -> {
-          if(state.getCoins() >= state.getPrice("Line")){
+          if(state.getCoins() >= state.getPrice("Line") &&
+             state.getLineLength() < FishingView.FLOOR_LEVEL){
             state.setLineLength(state.getLineLength() + 50);
             state.setCoins(state.getCoins() - state.getPrice("Line"));
             balanceLabel.setText("Coins: " + state.getCoins());
@@ -113,7 +114,8 @@ public class ShopView {
         "Upgrades your rod to cast further",
         state.getPrice("Rod Upgrade"),
         () -> {
-          if(state.getCoins() >= state.getPrice("Line")){
+          if(state.getCoins() >= state.getPrice("Line") &&
+             state.getCastPower() < 28){
             state.setCastPower(state.getCastPower() + 2);
             state.setCoins(state.getCoins() - state.getPrice("Line"));
             balanceLabel.setText("Coins: " + state.getCoins());

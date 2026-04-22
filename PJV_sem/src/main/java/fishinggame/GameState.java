@@ -16,8 +16,8 @@ public class GameState {
   GameState(){
     fishBasket = new FishBasket();
     coins = 0;
-    lineLength = 1000;
-    castPower = 20;
+    lineLength = 250; // 100
+    castPower = 28; // 10
     screenState = SCREEN.FISHING;
     pricelist = new PriceList();
   }

@@ -4,8 +4,8 @@ import java.util.Map;
 
 public class PriceList {
   private static final Map<String, Integer> priceList = Map.of(
-    "Line", 30,
-    "Rod Upgrade", 40
+    "Line", 15,
+    "Rod Upgrade", 30
   );
 
   public int getPrice(String item){
