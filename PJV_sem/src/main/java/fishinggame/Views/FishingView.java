@@ -53,7 +53,7 @@ public class FishingView {
 
   // Attributes
   double lineLength = 0;
-  public static int reelInSpeed = 3;
+  public static int reelInSpeed = 200;
 
   // Constants
   final int RESOLUTION_X;
@@ -64,7 +64,7 @@ public class FishingView {
   final public static double FLOOR_LEVEL = WATER_LEVEL + 950;
   final public static double BANK = 240;
   final public static double OPPOSITE_BANK = 8000;
-  final double GRAVITY = 0.5;
+  final double GRAVITY = 50;
   final double INITIAL_LINE_LENGTH = 40;
   final double SLIDER_LENGTH = 100;
 

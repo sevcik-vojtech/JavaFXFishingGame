@@ -115,7 +115,7 @@ public class ShopView {
         state.getPrice("Rod Upgrade"),
         () -> {
           if(state.getCoins() >= state.getPrice("Line") &&
-             state.getCastPower() < 28){
+             state.getCastPower() < 37){
             state.setCastPower(state.getCastPower() + 2);
             state.setCoins(state.getCoins() - state.getPrice("Line"));
             balanceLabel.setText("Coins: " + state.getCoins());

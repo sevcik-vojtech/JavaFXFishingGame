@@ -40,11 +40,11 @@ public class Bobber extends Movable {
 
   public boolean move(double grav, int reelSpeed, double waterLevel, boolean reelingIn, double dTime){
     // Gravity
-    setVelocityY(getVelocityY() + grav);
+    setVelocityY(getVelocityY() + (grav * dTime));
 
     // Reeling in
     if(reelingIn){
-      setVelocityX(getVelocityX() - reelSpeed);
+      setVelocityX(getVelocityX() - (reelSpeed * dTime));
       if(getPosX() <= 240){
         reset();
         return false;
@@ -62,7 +62,6 @@ public class Bobber extends Movable {
       setVelocityX(0);
     }
 
-    //System.out.println("(" + getPosX() + ", " + getPosY() + ")");
     return true;
   }
 

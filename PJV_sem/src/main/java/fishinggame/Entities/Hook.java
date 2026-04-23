@@ -48,7 +48,7 @@ public class Hook extends Movable {
 
   public void move(double grav, double lineLength, double bobberX, double bobberY, double dTime){
     grav *= 5; // Hook needs to be more responsive
-    setVelocityY(getVelocityY() + grav);
+    setVelocityY(getVelocityY() + (grav * dTime));
 
     if(bobberY < FishingView.WATER_LEVEL && lineLength > 300){
       lineLength = 300;
@@ -79,8 +79,9 @@ public class Hook extends Movable {
       }
 
       // Damping
-      setVelocityX(getVelocityX() * 0.7);
-      setVelocityY(getVelocityY() * 0.7);
+      double dampingFactor = Math.pow(0.7, dTime * 60); // 60 - target FPS
+      setVelocityX(getVelocityX() * dampingFactor);
+      setVelocityY(getVelocityY() * dampingFactor);
     }
 
     // Condition fixes jitter
