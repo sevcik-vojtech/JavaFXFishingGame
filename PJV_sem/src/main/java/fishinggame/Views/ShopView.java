@@ -102,7 +102,7 @@ public class ShopView {
         () -> {
           if(state.getCoins() >= state.getPrice("Line") &&
              state.getLineLength() < FishingView.FLOOR_LEVEL){
-            state.setLineLength(state.getLineLength() + 50);
+            state.setLineLength(state.getLineLength() + 100);
             state.setCoins(state.getCoins() - state.getPrice("Line"));
             balanceLabel.setText("Coins: " + state.getCoins());
           }
@@ -114,10 +114,10 @@ public class ShopView {
         "Upgrades your rod to cast further",
         state.getPrice("Rod Upgrade"),
         () -> {
-          if(state.getCoins() >= state.getPrice("Line") &&
+          if(state.getCoins() >= state.getPrice("Rod Upgrade") &&
              state.getCastPower() < 37){
             state.setCastPower(state.getCastPower() + 2);
-            state.setCoins(state.getCoins() - state.getPrice("Line"));
+            state.setCoins(state.getCoins() - state.getPrice("Rod Upgrade"));
             balanceLabel.setText("Coins: " + state.getCoins());
           }
         })

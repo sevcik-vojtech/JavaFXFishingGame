@@ -254,10 +254,10 @@ public class FishingView {
   }
 
   public void generateFish(){
-    for(int i = 0; i < 10; i++){ fish.add(new Bass(i)); }
-    for(int i = 10; i < 20; i++){ fish.add(new Catfish(i)); }
-    for(int i = 20; i < 30; i++){ fish.add(new LakeLobster(i)); }
-    for(int i = 30; i < 40; i++){ fish.add(new LakeSquid(i)); }
+    for(int i = 0; i < 15; i++){ fish.add(new Bass(i)); }
+    for(int i = 15; i < 35; i++){ fish.add(new Catfish(i)); }
+    for(int i = 35; i < 40; i++){ fish.add(new LakeLobster(i)); }
+    for(int i = 40; i < 50; i++){ fish.add(new LakeSquid(i)); }
   }
 
   public void updateCamera(double hookX, double hookY) {
