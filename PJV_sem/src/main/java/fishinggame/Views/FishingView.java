@@ -53,7 +53,7 @@ public class FishingView {
 
   // Attributes
   double lineLength = 0;
-  public static int reelInSpeed = 200;
+  public static int reelInSpeed = 3;
 
   // Constants
   final int RESOLUTION_X;
