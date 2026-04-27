@@ -53,7 +53,6 @@ public class FishingView {
 
   // Attributes
   double lineLength = 0;
-  public static int reelInSpeed = 3;
 
   // Constants
   final int RESOLUTION_X;
@@ -111,7 +110,7 @@ public class FishingView {
 
      // changes start based on reelingIn
       if(start){
-        start = bobber.move(GRAVITY, reelInSpeed, WATER_LEVEL, reelingIn, deltaTime);
+        start = bobber.move(GRAVITY, WATER_LEVEL, reelingIn, deltaTime);
         hook.move(GRAVITY, lineLength, bobber.getPosX(), bobber.getPosY(), deltaTime);
         updateCamera(hook.getPosX(), hook.getPosY());
       }

@@ -8,6 +8,7 @@ import javafx.scene.shape.Circle;
 public class Bobber extends Movable {
   private ImageView sprite;
   private final int spriteOffset;
+  private int reelInSpeed = 3;
 
   public Bobber(double x, double y){
     super(x, y);
@@ -38,10 +39,10 @@ public class Bobber extends Movable {
     return sprite;
   }
 
-  public boolean move(double grav, int reelSpeed, double waterLevel, boolean reelingIn, double dTime){
+  public boolean move(double grav, double waterLevel, boolean reelingIn, double dTime){
     // Reeling in
     if(reelingIn){
-      setVelocityX( - reelSpeed);
+      setVelocityX( - reelInSpeed);
       if(getPosX() <= 240){
         reset();
         return false;
