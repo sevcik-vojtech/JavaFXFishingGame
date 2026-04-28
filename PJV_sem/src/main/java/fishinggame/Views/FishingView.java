@@ -40,7 +40,6 @@ public class FishingView {
 
   // Controls
   Slider sliderX;
-  Slider sliderY;
   Slider sliderLength;
 
   // Outside behavior
@@ -157,29 +156,34 @@ public class FishingView {
   }
 
   public void controls(){
+    VBox labelPlusSliderXBox = new VBox();
+    labelPlusSliderXBox.setSpacing(2);
+    labelPlusSliderXBox.setLayoutX(BOBBER_START_X);
+    labelPlusSliderXBox.setLayoutY(BOBBER_START_Y + 60);
+
+    Label sliderXLabel = new Label("Cast Power");
     sliderX = new Slider(0, 1, 0);
-    sliderX.setLayoutX(BOBBER_START_X);
-    sliderX.setLayoutY(BOBBER_START_Y + 80);
     sliderX.setPrefWidth(SLIDER_LENGTH);
     sliderX.setMaxWidth(SLIDER_LENGTH);
-    worldLayer.getChildren().add(sliderX);
 
-    sliderY = new Slider(0, 1, 0);
-    sliderY.setOrientation(Orientation.VERTICAL);
-    sliderY.setLayoutY(BOBBER_START_Y - SLIDER_LENGTH);
-    sliderY.setLayoutX(BOBBER_START_X - 40);
-    sliderY.setPrefHeight(SLIDER_LENGTH);
-    sliderY.setMaxHeight(SLIDER_LENGTH);
-    worldLayer.getChildren().add(sliderY);
+    labelPlusSliderXBox.getChildren().addAll(sliderXLabel, sliderX);
+    worldLayer.getChildren().add(labelPlusSliderXBox);
+
+    HBox labelPlusSliderLengthBox = new HBox();
+    labelPlusSliderLengthBox.setSpacing(5);
+    labelPlusSliderLengthBox.setLayoutX(BOBBER_START_X - 110);
+    labelPlusSliderLengthBox.setLayoutY(BOBBER_START_Y);
+
+    Label sliderLengthLabel = new Label("Line length");
 
     sliderLength = new Slider(0, 1, 0);
-    sliderLength.setLayoutX(BOBBER_START_X + 20);
-    sliderLength.setLayoutY(BOBBER_START_Y);
     sliderLength.setOrientation(Orientation.VERTICAL);
-    sliderLength.setPrefHeight(INITIAL_LINE_LENGTH);
-    sliderLength.setMaxHeight(INITIAL_LINE_LENGTH);
+    sliderLength.setPrefHeight(INITIAL_LINE_LENGTH + 10);
+    sliderLength.setMaxHeight(INITIAL_LINE_LENGTH + 10);
     sliderLength.setScaleY(-1);
-    worldLayer.getChildren().add(sliderLength);
+
+    labelPlusSliderLengthBox.getChildren().addAll(sliderLengthLabel, sliderLength);
+    worldLayer.getChildren().add(labelPlusSliderLengthBox);
 
     HBox topBar = new HBox();
     topBar.setPadding(new Insets(5));
@@ -231,7 +235,7 @@ public class FishingView {
     else{
       if(!state.getFishBasket().isFull() && sliderX.getValue() != 0) {
         castRod(sliderX.getValue() * state.getCastPower(),
-                sliderY.getValue() * state.getCastPower(),
+                sliderX.getValue() * state.getCastPower(),
                 sliderLength.getValue() * state.getLineLength());
       }
     }

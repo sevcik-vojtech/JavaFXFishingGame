@@ -9,7 +9,8 @@ import static java.lang.Math.abs;
 
 public class Hook extends Movable {
   private ImageView sprite;
-  int spriteOffset;
+  int spriteOffsetX;
+  int spriteOffsetY;
   boolean caught;
   Fish caughtFish;
 
@@ -17,21 +18,22 @@ public class Hook extends Movable {
     super(x, y);
     Image hookImage = new Image("hook.png");
     sprite = new ImageView(hookImage);
-    spriteOffset = (int)hookImage.getWidth()/2;
-    sprite.setX(x - spriteOffset);
-    sprite.setY(y);
+    spriteOffsetX = (int)hookImage.getWidth()/2;
+    spriteOffsetY = (int)hookImage.getHeight()/2;
+    sprite.setX(x - spriteOffsetX);
+    sprite.setY(y - spriteOffsetY);
     caught = false;
   }
 
   @Override
   public void setPosX(double posX) {
     this.posX = posX;
-    sprite.setX(posX - spriteOffset);
+    sprite.setX(posX - spriteOffsetX);
   }
   @Override
   public void setPosY(double posY) {
     this.posY = posY;
-    sprite.setY(posY);
+    sprite.setY(posY - spriteOffsetY);
   }
 
   public void setSprite(ImageView sprite) {
