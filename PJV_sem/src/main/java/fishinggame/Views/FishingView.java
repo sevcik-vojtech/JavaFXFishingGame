@@ -18,9 +18,12 @@ import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.media.AudioClip;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+
+import java.net.URL;
 import java.util.ArrayList;
 
 public class FishingView {
@@ -52,6 +55,7 @@ public class FishingView {
 
   // Attributes
   double lineLength = 0;
+  AudioClip catchFishSound;
 
   // Constants
   final int RESOLUTION_X;
@@ -84,6 +88,9 @@ public class FishingView {
     start = false;
     reelingIn = false;
     onMarket = onM;
+
+    URL resource = getClass().getResource("/sounds/add_fish_to_basket.mp3");
+    catchFishSound = new AudioClip(resource.toString());
 
     generateFish();
     updateCamera(hook.getPosX(), hook.getPosY());
@@ -122,6 +129,7 @@ public class FishingView {
        worldLayer.getChildren().remove(hook.getCaughtFish().getSprite());
        hook.setCaughtFish(null);
        printBasket();
+       catchFishSound.play();
      }
 
      drawFishline();
@@ -142,14 +150,6 @@ public class FishingView {
     background.setX(-2000);
     background.setY(-1201);
     worldLayer.getChildren().add(background);
-
-    /*Line waterSurface = new Line(BOBBER_START_X, WATER_LEVEL, OPPOSITE_BANK, WATER_LEVEL);
-    worldLayer.getChildren().add(waterSurface);*/
-
-    /*Rectangle shore = new Rectangle(BOBBER_START_X + 10040, FLOOR_LEVEL, Color.GREEN);
-    shore.setX(-10000);
-    shore.setY(BOBBER_START_Y + 100);
-    worldLayer.getChildren().add(shore);*/
 
     worldLayer.getChildren().add(rodBobberLine);
     worldLayer.getChildren().add(bobberHookLine);

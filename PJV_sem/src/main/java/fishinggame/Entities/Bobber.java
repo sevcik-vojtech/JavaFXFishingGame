@@ -2,13 +2,19 @@ package fishinggame.Entities;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.media.AudioClip;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+
+import java.net.URL;
 
 public class Bobber extends Movable {
   private ImageView sprite;
   private final int spriteOffset;
   private int reelInSpeed = 3;
+  private boolean firstDip;
+
+  AudioClip waterDropSound;
 
   public Bobber(double x, double y){
     super(x, y);
@@ -17,6 +23,10 @@ public class Bobber extends Movable {
     sprite = new ImageView(bobberImage);
     sprite.setX(x - spriteOffset);
     sprite.setY(y - spriteOffset);
+    firstDip = true;
+
+    URL resource = getClass().getResource("/sounds/water_drop.mp3");
+    waterDropSound = new AudioClip(resource.toString());
 
   }
 
@@ -45,6 +55,7 @@ public class Bobber extends Movable {
       setVelocityX( - reelInSpeed);
       if(getPosX() <= 240){
         reset();
+        firstDip = true;
         return false;
       }
     }
@@ -63,6 +74,10 @@ public class Bobber extends Movable {
       setVelocityY(0);
       if(!reelingIn){
         setVelocityX(0);
+      }
+      if(firstDip){
+        firstDip = false;
+        waterDropSound.play();
       }
     }
 

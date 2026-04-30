@@ -1,8 +1,11 @@
 package fishinggame.Entities;
 
 import javafx.scene.image.ImageView;
+
+import java.net.URL;
 import java.util.concurrent.ThreadLocalRandom;
 import static java.lang.Math.abs;
+import javafx.scene.media.AudioClip;
 
 public class Fish extends Movable {
   // Attributes
@@ -21,6 +24,7 @@ public class Fish extends Movable {
   private boolean isResting;
   private long waitEndTime = 0;
   boolean facingLeft;
+  AudioClip biteSound;
 
   // Constants
   final double HOOK_TOLERANCE = 1;
@@ -57,6 +61,9 @@ public class Fish extends Movable {
     destY = y;
     facingLeft = true;
     isResting = true;
+
+    URL resource = getClass().getResource("/sounds/fish_bite.mp3");
+    biteSound = new AudioClip(resource.toString());
   }
 
   // Spawn at (x, y)
@@ -84,6 +91,9 @@ public class Fish extends Movable {
     destY = y;
     facingLeft = true;
     isResting = true;
+
+    URL resource = getClass().getResource("/sounds/fish_bite.mp3");
+    biteSound = new AudioClip(resource.toString());
   }
 
   @Override
@@ -141,6 +151,7 @@ public class Fish extends Movable {
       caught = true;
       hook.setCaught(true);
       hook.setCaughtFish(this);
+      biteSound.play();
       if(!facingLeft){
         flip();
       }

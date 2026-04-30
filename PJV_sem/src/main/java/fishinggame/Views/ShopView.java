@@ -9,7 +9,9 @@ import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
+import javafx.scene.media.AudioClip;
 
+import java.net.URL;
 import java.util.Map;
 
 public class ShopView {
@@ -23,6 +25,8 @@ public class ShopView {
   // Constants
   final int RESOLUTION_X;
   final int RESOLUTION_Y;
+
+  AudioClip purchaseSound;
 
   // Outside behavior
   Runnable onLake;
@@ -39,6 +43,9 @@ public class ShopView {
     shopPane = new Pane();
 
     onLake = onL;
+
+    URL resource = getClass().getResource("/sounds/purchase.mp3");
+    purchaseSound = new AudioClip(resource.toString());
 
     shopPane.getChildren().addAll(worldLayer, uiLayer);
     buildScene();
@@ -85,8 +92,12 @@ public class ShopView {
   }
 
   public void sellAllFish(){
-    state.addCoins(state.getFishBasket().sellFish());
+    int profit = state.getFishBasket().sellFish();
+    state.addCoins(profit);
     balanceLabel.setText("Coins: " + state.getCoins());
+    if(profit > 0) {
+      purchaseSound.play();
+    }
   }
 
   private void generateShopWindow(HBox items){
@@ -101,10 +112,11 @@ public class ShopView {
         state.getPrice("Line"),
         () -> {
           if(state.getCoins() >= state.getPrice("Line") &&
-             state.getLineLength() < FishingView.FLOOR_LEVEL){
+             state.getLineLength() < 950){
             state.setLineLength(state.getLineLength() + 100);
             state.setCoins(state.getCoins() - state.getPrice("Line"));
             balanceLabel.setText("Coins: " + state.getCoins());
+            purchaseSound.play();
           }
         })
     );
@@ -119,6 +131,7 @@ public class ShopView {
             state.setCastPower(state.getCastPower() + 2);
             state.setCoins(state.getCoins() - state.getPrice("Rod Upgrade"));
             balanceLabel.setText("Coins: " + state.getCoins());
+            purchaseSound.play();
           }
         })
     );
