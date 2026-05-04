@@ -19,9 +19,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.media.AudioClip;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
-import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -90,7 +88,9 @@ public class FishingView {
     onMarket = onM;
 
     URL resource = getClass().getResource("/sounds/add_fish_to_basket.mp3");
-    catchFishSound = new AudioClip(resource.toString());
+    if(resource != null){
+      catchFishSound = new AudioClip(resource.toString());
+    }
 
     generateFish();
     updateCamera(hook.getPosX(), hook.getPosY());
@@ -193,7 +193,7 @@ public class FishingView {
     // Top left box
     VBox topLeftBox = new VBox();
     Button marketButton = new Button("<- Market");
-    marketButton.setOnAction(event -> onMarket.run());
+    marketButton.setOnAction(_ -> onMarket.run());
     basketLabel = new Label();
     topLeftBox.getChildren().addAll(marketButton, basketLabel);
 
@@ -202,7 +202,7 @@ public class FishingView {
 
     Button resetButton = new Button("RESET");
     resetButton.setLayoutX(RESOLUTION_X - 50);
-    resetButton.setOnAction(event -> {
+    resetButton.setOnAction(_ -> {
       bobber.reset();
       hook.reset();
       drawFishline();

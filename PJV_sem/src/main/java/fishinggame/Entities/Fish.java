@@ -63,7 +63,9 @@ public class Fish extends Movable {
     isResting = true;
 
     URL resource = getClass().getResource("/sounds/fish_bite.mp3");
-    biteSound = new AudioClip(resource.toString());
+    if(resource != null) {
+      biteSound = new AudioClip(resource.toString());
+    }
   }
 
   // Spawn at (x, y)
@@ -93,7 +95,9 @@ public class Fish extends Movable {
     isResting = true;
 
     URL resource = getClass().getResource("/sounds/fish_bite.mp3");
-    biteSound = new AudioClip(resource.toString());
+    if(resource != null) {
+      biteSound = new AudioClip(resource.toString());
+    }
   }
 
   @Override

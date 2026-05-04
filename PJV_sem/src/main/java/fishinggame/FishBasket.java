@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class FishBasket {
   private final int maxSize;
-  private int totalFishCount = 0; // Tracks the actual number of fish
+  private int totalFishCount = 0;
   private Map<String, Integer> basket;
   private ArrayList<Fish> fish;
 

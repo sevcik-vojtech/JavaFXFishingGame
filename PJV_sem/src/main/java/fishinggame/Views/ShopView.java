@@ -1,8 +1,6 @@
 package fishinggame.Views;
 
 import fishinggame.GameState;
-import javafx.animation.AnimationTimer;
-import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
@@ -12,7 +10,6 @@ import javafx.scene.layout.*;
 import javafx.scene.media.AudioClip;
 
 import java.net.URL;
-import java.util.Map;
 
 public class ShopView {
   Group worldLayer;
@@ -45,19 +42,12 @@ public class ShopView {
     onLake = onL;
 
     URL resource = getClass().getResource("/sounds/purchase.mp3");
-    purchaseSound = new AudioClip(resource.toString());
+    if(resource != null){
+      purchaseSound = new AudioClip(resource.toString());
+    }
 
     shopPane.getChildren().addAll(worldLayer, uiLayer);
     buildScene();
-  }
-
-  private final AnimationTimer timer = new AnimationTimer() {
-    @Override
-    public void handle(long now) {}
-  };
-
-  public void assets(){
-
   }
 
   public void controls(){
@@ -73,7 +63,7 @@ public class ShopView {
 
     VBox topRight = new VBox();
     Button lakeButton = new Button("Lake ->");
-    lakeButton.setOnAction(event -> onLake.run());
+    lakeButton.setOnAction(_ -> onLake.run());
     balanceLabel = new Label("Coins: " + state.getCoins());
     topRight.getChildren().addAll(lakeButton, balanceLabel);
 
@@ -83,7 +73,6 @@ public class ShopView {
   public void buildScene(){
     worldLayer.getChildren().clear();
     uiLayer.getChildren().clear();
-    assets();
     controls();
   }
 
@@ -103,7 +92,7 @@ public class ShopView {
   private void generateShopWindow(HBox items){
     Button sellAllFishButton = new Button("Sell all fish");
     sellAllFishButton.setPrefSize(225, 300);
-    sellAllFishButton.setOnAction(e -> sellAllFish());
+    sellAllFishButton.setOnAction(_ -> sellAllFish());
     items.getChildren().add(sellAllFishButton);
     items.getChildren().add(
       shopItem(
@@ -156,7 +145,7 @@ public class ShopView {
     Label itemDesc = new Label(desc);
     Label itemPrice = new Label(price.toString());
     Button purchaseButton = new Button("Purchase");
-    purchaseButton.setOnAction(event -> onPurchase.run());
+    purchaseButton.setOnAction(_ -> onPurchase.run());
 
     itemBox.getChildren().addAll(itemName, itemDesc, itemPrice, purchaseButton);
 

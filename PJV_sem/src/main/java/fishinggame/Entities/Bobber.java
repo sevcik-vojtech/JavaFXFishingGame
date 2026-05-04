@@ -3,8 +3,6 @@ package fishinggame.Entities;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.media.AudioClip;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 
 import java.net.URL;
 
@@ -26,8 +24,9 @@ public class Bobber extends Movable {
     firstDip = true;
 
     URL resource = getClass().getResource("/sounds/water_drop.mp3");
-    waterDropSound = new AudioClip(resource.toString());
-
+    if(resource != null){
+      waterDropSound = new AudioClip(resource.toString());
+    }
   }
 
   @Override
