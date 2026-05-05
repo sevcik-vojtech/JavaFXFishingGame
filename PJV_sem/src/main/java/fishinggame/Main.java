@@ -61,7 +61,7 @@ public class Main extends Application {
     gameState.setScreenState(GameState.SCREEN.FISHING);
   }
 
-  public static void main(String[] args){
+  static void main(String[] args){
     launch();
   }
 }

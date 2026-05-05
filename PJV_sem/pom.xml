@@ -47,6 +47,7 @@
                 <configuration>
                     <options>
                         <option>--enable-native-access=javafx.graphics</option>
+                        <option>--enable-native-access=javafx.media</option>
                     </options>
                     <mainClass>fishinggame.Main</mainClass>
                 </configuration>

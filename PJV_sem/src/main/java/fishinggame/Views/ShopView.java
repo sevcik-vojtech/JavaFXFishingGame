@@ -97,7 +97,7 @@ public class ShopView {
     items.getChildren().add(
       shopItem(
         "Line",
-        "Adds 50cm of line to catch deeper-living fish",
+        "Adds 100cm of line to catch deeper-living fish",
         state.getPrice("Line"),
         () -> {
           if(state.getCoins() >= state.getPrice("Line") &&
